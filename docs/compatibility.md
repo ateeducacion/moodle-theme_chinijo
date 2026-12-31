@@ -91,3 +91,17 @@ pre-production access is provided (see `docs/deployment-evagd.md`):
   language; other installed languages fall back to English for theme strings.
 - Other themes: Chinijo's hooks and callbacks do nothing when another theme renders
   a page (course or category themes, `allowcoursethemes`).
+
+## Course pictures (0.4.0)
+
+On all five stable branches, `course/classes/external/course_summary_exporter.php`
+uses the first valid overview image, then `get_generated_image_for_id()` (data URI).
+This is the path used by My overview. The generated file endpoints in
+`lib/filelib.php` call `get_generated_svg_for_id()` for both courses and groups,
+with a 60-minute cache. Groups use their own id and a decorative picture with
+no course name, subject or state. The same picture can recur every five ids.
+
+The renderer belongs to the request. A course or category theme alone cannot
+change a dashboard or AJAX export rendered by another theme. Use Chinijo as
+the site theme for consistent fallback images across those contexts. An uploaded
+course image takes priority on the card. The banner always uses the id.

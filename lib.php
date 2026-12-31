@@ -25,6 +25,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use theme_chinijo\local\course_look;
 use theme_chinijo\local\pictogram_display;
 use theme_chinijo\local\pictograms;
 use theme_chinijo\local\preferences;
@@ -40,6 +41,7 @@ function theme_chinijo_get_main_scss_content($theme): string {
     global $CFG;
 
     $pre = file_get_contents(__DIR__ . '/scss/pre.scss');
+    $pre .= "\n" . '$chinijo-courses: ' . implode(', ', course_look::COLOURS) . ';';
     $boost = file_get_contents($CFG->dirroot . '/theme/boost/scss/preset/default.scss');
     $post = file_get_contents(__DIR__ . '/scss/post.scss');
     return $pre . "\n" . $boost . "\n" . $post;

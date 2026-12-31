@@ -16,8 +16,10 @@
 // Chinijo variables, injected before Boost's default preset.
 // Every value is a default, so the brand colour setting and the raw initial SCSS setting win.
 
-// 16px body text instead of Boost's 15px, for young readers.
-$font-size-base: 1rem !default;
+$primary: #0f5fbf !default;
+$body-bg: #fff !default;
+$body-color: #1d2125 !default;
+$font-size-base: 1.125rem !default;
 $line-height-base: 1.5 !default;
 
 // Practical target size for children. WCAG 2.2 (2.5.8) only requires 24px; 44px follows WCAG 2.5.5 (AAA).
@@ -29,7 +31,12 @@ $chinijo-boundary: #6a737b !default;
 $chinijo-boundary-light: #c4ced8 !default;
 $chinijo-muted: #4a5560 !default;
 $chinijo-track: #e9ecef !default;
-$chinijo-progress: #357a32 !default;
+$chinijo-progress: #1f7a3e !default;
+$chinijo-done-bg: #e4f4e9 !default;
+$chinijo-current-bg: #e3eefb !default;
+$chinijo-card-radius: 1.5rem !default;
+$chinijo-row-radius: 1.25rem !default;
+$chinijo-pill: 100rem !default;
 $chinijo-focus-outline: #1d2125 !default;
 $chinijo-focus-gap: #fff !default;
 

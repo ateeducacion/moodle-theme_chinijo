@@ -19,6 +19,7 @@ namespace theme_chinijo\output;
 use moodle_url;
 use theme_chinijo\local\activity_verbs;
 use theme_chinijo\local\assign_steps;
+use theme_chinijo\local\course_look;
 use theme_chinijo\local\course_progress;
 use theme_chinijo\local\learning_path;
 use theme_chinijo\local\pictogram_display;
@@ -29,7 +30,7 @@ use theme_chinijo\local\theme;
  *
  * It extends two methods that Boost's layouts print on every course page:
  * course_header(), above the page heading, and course_content_header(), at the
- * top of the main region. Everything else is Boost's renderer.
+ * top of the main region. It also provides fallback pictures for courses and groups.
  *
  * - Course page: a greeting above the heading, then "Up next" (the next activity
  *   to do) and "My path" (the activities in order with what is done), and the
@@ -43,6 +44,36 @@ use theme_chinijo\local\theme;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost\output\core_renderer {
+    /**
+     * Illustration for the course and group file areas.
+     *
+     * @param int $id Course or group id.
+     * @return string SVG source.
+     */
+    public function get_generated_svg_for_id(int $id): string {
+        return course_look::get_svg($id);
+    }
+
+    /**
+     * Course summary exporters request a data URI instead of the generated file URL.
+     *
+     * @param int $id Course id.
+     * @return string SVG data URI.
+     */
+    public function get_generated_image_for_id($id): string {
+        return 'data:image/svg+xml;base64,' . base64_encode($this->get_generated_svg_for_id($id));
+    }
+
+    /**
+     * Background colour of the fallback picture.
+     *
+     * @param int $id Course or group id.
+     * @return string Hex colour.
+     */
+    public function get_generated_color_for_id($id): string {
+        return course_look::COLOURS[course_look::get_index($id)];
+    }
+
     /**
      * Course header: the greeting on the course page, and the course pictograms.
      *

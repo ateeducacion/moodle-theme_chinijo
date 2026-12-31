@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170">
+  <!-- Copyright 2026 ATE, Gobierno de Canarias. SPDX-License-Identifier: GPL-3.0-or-later -->
+  <path fill="#00707e" d="M0 0h340v170H0z"/>
+  <circle fill="#ffdc61" cx="239" cy="68" r="34"/>
+  <path fill="#61c4b8" d="M0 145Q85 85 169 118t171-30v82H0Z"/>
+  <path fill="#004e5a" d="M0 167q95-60 201-30t139 4v29H0Z"/>
+  <path fill="#f3a570" d="M103 145q26-49 14-94l14-2q14 55-4 96Z"/>
+  <path stroke="#a75230" stroke-width="5" d="m119 78 17-4m-18 25 19-4m-25 26 22-4"/>
+  <path fill="#a2e574" d="M124 55Q73 8 38 62q45-15 86-7Q97 0 69 18q33 13 55 37Q140 1 179 18q-32 10-55 37 60-43 81 10-34-18-81-10Z"/>
+  <path fill="#56c976" d="M124 55Q76 40 56 93q33-27 68-38-33 11-31 50 14-26 31-50 30 18 42 46 8-36-42-46 43 9 65 34-2-45-65-34Z"/>
+  <g fill="#ffce53"><circle cx="117" cy="61" r="7"/><circle cx="133" cy="61" r="7"/><circle cx="125" cy="71" r="6"/></g>
+</svg>

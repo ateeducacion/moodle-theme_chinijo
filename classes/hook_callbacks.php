@@ -19,6 +19,7 @@ namespace theme_chinijo;
 use core\hook\output\after_standard_main_region_html_generation;
 use core\hook\output\before_html_attributes;
 use core\hook\output\before_standard_top_of_body_html_generation;
+use theme_chinijo\local\course_look;
 use theme_chinijo\local\pictogram_display;
 use theme_chinijo\local\preferences;
 use theme_chinijo\local\preferences_ui;
@@ -46,8 +47,13 @@ class hook_callbacks {
      * @param before_html_attributes $hook The hook.
      */
     public static function before_html_attributes(before_html_attributes $hook): void {
-        if (!theme::is_active($hook->renderer->get_page())) {
+        $page = $hook->renderer->get_page();
+        if (!theme::is_active($page)) {
             return;
+        }
+        $courseid = (int) $page->course->id;
+        if ($courseid !== (int) SITEID) {
+            $hook->add_attribute('data-chinijo-course', (string) course_look::get_index($courseid));
         }
         $values = preferences::get_all();
         foreach (preferences::get_html_attributes($values) as $name => $value) {

@@ -91,3 +91,13 @@ html {
     text-overflow: clip;
     white-space: normal;
 }
+
+// The renderer and the stylesheet share course_look::COLOURS.
+@for $i from 1 through length($chinijo-courses) {
+    $colour: nth($chinijo-courses, $i);
+    html[data-chinijo-course="#{$i - 1}"] {
+        --chinijo-course: #{$colour};
+        --chinijo-course-soft: #{mix(white, $colour, 89%)};
+        --chinijo-illustration: url("[[pix:theme|courses/#{$i - 1}]]");
+    }
+}
