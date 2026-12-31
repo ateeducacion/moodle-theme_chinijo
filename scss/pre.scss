@@ -44,17 +44,6 @@ $chinijo-focus-gap: #fff !default;
 $chinijo-note: #fff6d8 !default;
 $chinijo-note-edge: #9a7b1c !default;
 
-// Light tiles behind the activity icons, by Moodle's activity purpose. Boost's icon colours keep
-// at least 3:1 on them. The verb above the activity name uses the darker colour (6:1 or more on white).
-$chinijo-purposes: (
-    "administration": (#fcf4fd, #8e2ba0),
-    "assessment": (#feeff6, #b0005e),
-    "collaboration": (#f0edff, #4b2fd6),
-    "communication": (#fef3ea, #a64500),
-    "content": (#ecf8fa, #00707e),
-    "interactivecontent": (#f8efea, #8d3d1b),
-) !default;
-
 // High contrast palette.
 $chinijo-hc-text: #000 !default;
 $chinijo-hc-background: #fff !default;

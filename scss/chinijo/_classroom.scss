@@ -215,28 +215,32 @@ body.path-course-view:not(.editing) {
             }
         }
     }
+}
 
-    .activity-icon.activityiconcontainer {
-        width: 3.75rem;
-        height: 3.75rem;
-        max-width: 3.75rem;
-        max-height: 3.75rem;
-        padding: .75rem;
-        border-radius: 50%;
+body.path-mod #page-header .activityiconcontainer,
+body.path-course-view:not(.editing) .activity-icon.activityiconcontainer {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    max-width: 3.75rem;
+    max-height: 3.75rem;
+    padding: .75rem;
+    border-radius: 50%;
 
-        .activityicon {
-            width: 2.25rem;
-            height: 2.25rem;
-            max-width: 2.25rem;
-            max-height: 2.25rem;
-        }
+    .activityicon {
+        margin: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        max-width: 2.25rem;
+        max-height: 2.25rem;
+    }
 
-        &:not(.isbranded):has(> .activityicon:not(.nofilter)) {
-            background-color: var(--chinijo-course);
+    &:not(.isbranded):has(> .activityicon:not(.nofilter)) {
+        background-color: var(--chinijo-course);
 
-            > .activityicon {
-                filter: brightness(0) invert(1);
-            }
+        > .activityicon {
+            filter: brightness(0) invert(1);
         }
     }
 }
@@ -377,6 +381,8 @@ body.path-course-view:not(.editing) #region-main .theme-chinijo-next__start.btn.
 }
 
 .theme-chinijo-path__track {
+    // Keep the absolutely positioned accessible names inside this scroll container.
+    position: relative;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
 }

@@ -75,7 +75,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Course header: the greeting on the course page, and the course pictograms.
+     * Greeting on personal and course pages, activity bar above activity titles, and course pictograms.
      *
      * @return string HTML.
      */
@@ -104,13 +104,16 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 get_string('path_state_done', 'theme_chinijo'),
             ]);
         }
+        if ($this->page->cm) {
+            $output .= $this->render_activity_bar();
+        }
         $this->page->requires->js_call_amd('theme_chinijo/completion_feedback', 'init');
 
         return $output . pictogram_display::render_page_data($this->page);
     }
 
     /**
-     * Top of the main region: the learner's path on the course page, the activity bar on activity pages.
+     * Top of the main region: the learner's path on the course page, additional guidance on activity pages.
      *
      * @param bool $onlyifnotcalledbefore Output content only if it has not already been output.
      * @return string HTML.
@@ -126,7 +129,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             return $this->page->user_is_editing() ? $output : $output . $this->render_learning_path();
         }
         if ($this->page->cm) {
-            return $output . $this->render_activity_bar() . $this->render_activity_extras();
+            return $output . $this->render_activity_extras();
         }
         return $output;
     }
@@ -275,6 +278,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         return $this->render_from_template('theme_chinijo/activity_bar', [
             'backurl' => $backurl->out(false),
+            'coursename' => format_string($course->fullname, true, ['context' => $this->page->context]),
             'progress' => $progress,
         ]);
     }

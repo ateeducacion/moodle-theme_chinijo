@@ -9,6 +9,16 @@ body.path-my #page.drawers .main-inner {
 }
 
 .block_myoverview {
+    .dropdown,
+    .dropdown-toggle,
+    .dropdown-item,
+    .d-flex.flex-wrap {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
     .coursemenubtn {
         flex-shrink: 0;
     }

@@ -99,3 +99,29 @@ html[data-chinijo-lineheight="wider"] body {
         line-height: 1.6;
     }
 }
+
+// Keep every navbar control reachable when the root font is enlarged on phones.
+@media (max-width: 30rem) {
+    .navbar.fixed-top {
+        > .container-fluid {
+            padding-inline: .25rem;
+        }
+
+        .navbar-toggler,
+        .theme-chinijo-prefs-trigger,
+        .usermenu .dropdown-toggle {
+            min-width: 44px;
+            min-height: 44px;
+            padding-inline: .125rem;
+        }
+
+        .navbar-toggler-icon {
+            width: 28px;
+        }
+
+        .theme-chinijo-prefs-trigger__glyph {
+            min-width: 32px;
+            padding-inline: 2px;
+        }
+    }
+}

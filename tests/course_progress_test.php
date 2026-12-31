@@ -192,8 +192,10 @@ final class course_progress_test extends \advanced_testcase {
 
         $this->setUser($student);
         $output = $this->get_page_renderer($course, 'mod-page-view', $cm);
-        $this->assertStringNotContainsString('theme-chinijo-greeting', $output->course_header());
-        $html = $output->course_content_header();
+        $html = $output->course_header();
+        $this->assertStringNotContainsString('theme-chinijo-greeting', $html);
+        $this->assertStringContainsString($course->fullname, $html);
+        $this->assertStringNotContainsString('theme_chinijo-activity-bar', $output->course_content_header());
         $this->assertStringContainsString('data-region="theme_chinijo-activity-bar"', $html);
         $this->assertStringContainsString('/course/view.php?id=' . $course->id . '#module-' . $cm->id, $html);
         $this->assertStringContainsString(get_string('activity_back', 'theme_chinijo'), $html);
@@ -253,9 +255,9 @@ final class course_progress_test extends \advanced_testcase {
         $this->assertStringContainsString('aria-current="step"', $html);
 
         $this->setUser($teacher);
-        $html = $this->get_page_renderer($course, 'mod-assign-view', $cm)->course_content_header();
-        $this->assertStringContainsString('data-region="theme_chinijo-activity-bar"', $html);
-        $this->assertStringNotContainsString('theme_chinijo-steps', $html);
+        $output = $this->get_page_renderer($course, 'mod-assign-view', $cm);
+        $this->assertStringContainsString('data-region="theme_chinijo-activity-bar"', $output->course_header());
+        $this->assertStringNotContainsString('theme_chinijo-steps', $output->course_content_header());
     }
 
     /**
