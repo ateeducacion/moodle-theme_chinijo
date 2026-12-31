@@ -160,7 +160,7 @@ Antes de cambiar código, lee [AGENTS.md](AGENTS.md) y [CONTRIBUTING.md](CONTRIB
 
 ## Licencia
 
-© 2026 Área de Tecnología Educativa (ATE), Consejería de Educación, Gobierno de
+© 2026–2027 Área de Tecnología Educativa (ATE), Consejería de Educación, Gobierno de
 Canarias. Licencia [GNU GPL versión 3 o posterior](LICENSE). Basado en el tema
 Boost de Moodle. Las tipografías Andika (SIL International) y Atkinson Hyperlegible
 (Braille Institute of America) usan la [licencia SIL OFL 1.1](docs/third-party-licenses.md).

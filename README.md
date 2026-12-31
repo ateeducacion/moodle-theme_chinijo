@@ -244,7 +244,7 @@ Follow [SECURITY.md](SECURITY.md) to report vulnerabilities privately.
 
 ## Licence and credits
 
-Copyright © 2026 Área de Tecnología Educativa (ATE), Consejería de Educación,
+Copyright © 2026–2027 Área de Tecnología Educativa (ATE), Consejería de Educación,
 Gobierno de Canarias. Licensed under the [GNU GPL version 3 or later](LICENSE).
 
 - Based on Moodle's Boost theme (GPL v3 or later).
