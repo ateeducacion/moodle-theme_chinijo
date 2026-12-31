@@ -6,6 +6,8 @@
 
 [Español](README.es.md) · [Try the demo](#try-it-in-moodle-playground) · [Installation](#installation) · [Test results](#verification) · [Accessibility audit](docs/accessibility-audit.md)
 
+<a href="https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprints%2Fchinijo-full-demo.blueprint.json"><img src="https://raw.githubusercontent.com/ateeducacion/action-moodle-playground-pr-preview/refs/heads/main/assets/playground-preview-button.svg" alt="Try it in Moodle Playground" width="224"></a>
+
 Chinijo helps children recognise their course, see what to do next and start
 with one button. In this example Leo has finished three activities. **Up next**
 shows a pencil and the name of the assignment. **Start** opens it.
