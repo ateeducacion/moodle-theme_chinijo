@@ -1,7 +1,11 @@
 # Accessibility audit
 
-Results only: what was actually checked, how, and what was found. Method and
-checklist: `docs/accessibility.md`. A row marked **Pending** has not been done.
+[Informe de la versión 0.4.0 en español](auditoria-0.4.0.es.md) ·
+[Test results by Moodle version](../README.md#verification) ·
+[Method and manual checklist](accessibility.md)
+
+This log records the checks we ran and the results we observed. Rows marked
+**Pending** still need human verification.
 
 ## Primary redesign, version 0.4.0 (2026-12-31)
 
