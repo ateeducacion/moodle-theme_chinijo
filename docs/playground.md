@@ -8,12 +8,14 @@ browser from a JSON blueprint. Chinijo ships two blueprints.
 | `blueprint.json` | Browser Playground and erseco/alpine-moodle's experimental runner | Moodle 5.3 (PHP 8.4) preferred; installs Chinijo from the `main` branch archive (`installMoodlePlugin`, critical); activates it (`setTheme`, critical); site completion on; a demo category and course; three disposable accounts; enrolments; logs in as `admin`. |
 | `blueprints/chinijo-full-demo.blueprint.json` | Browser Playground only | Same theme installation, plus the Spanish language pack, the demo users, course, enrolments and thirteen activities created with Playground's own steps (pages, an assignment and a link; in the fourth section, "Animals", a teacher's note, a book, a quiz, a choice and a forum, as with `make seed`), and `runPhpCode` running `chinijo_seed_playground()` from `dev/seedlib.php` (completion settings, section names, the content of the book, quiz, choice and forum, demo pictograms and the first student's progress). Logs in as `admin`. |
 
-Demo accounts (**disposable, demonstration only**, never use these on a real
-site): `admin`, `teacher1`, `student1`, `student2`, password `Chinijo-demo-1234`.
-Both demos open logged in as `admin`, to explore the settings and the
-Pictograms page. Learners' view ("Up next", "My path", encouragement) is for users
-with completion tracking: log out and log in as `student1` (Leo, with progress in
-the full demo), or use "Log in as" from the course participants.
+The disposable accounts `admin`, `teacher1`, `student1` and `student2` share
+the password `Chinijo-demo-1234`. Never use these credentials on a real site.
+
+Both demos open as `admin`. Each blueprint turns on **My courses** and enrols
+this account as an editing teacher in `CHINIJO-DEMO`. Open **My courses** to
+find **Year 1 classroom (Chinijo demo)**. The orange button in each README
+opens the full demo. To see **Up next** and **My path** with Leo's progress,
+log out and sign in as `student1` or use "Log in as" from the course participants.
 
 ## One-click launch
 
@@ -22,8 +24,7 @@ the full demo), or use "Log in as" from the course participants.
 - Full demo:
   `https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprints%2Fchinijo-full-demo.blueprint.json`
 
-Both links need this repository's `main` branch to be published on GitHub
-(the blueprint downloads `archive/refs/heads/main.zip`).
+Both blueprints download the theme from `archive/refs/heads/main.zip`.
 
 ## Pull request previews
 
@@ -47,7 +48,8 @@ as documented in the Playground's URL parameters).
 schema from
 `https://ateeducacion.github.io/moodle-playground/assets/blueprints/blueprint-schema.json`,
 validates every blueprint with ajv-cli, checks the project rules (theme installed
-from this repository and activated, both critical, Moodle 5.3 preferred) and runs
+from this repository and activated, both critical, Moodle 5.3 preferred,
+My courses enabled and administrator enrolled as an editing teacher before login) and runs
 `moodle-blueprint validate` from `erseco/alpine-moodle:v5.3.0` on the portable
 blueprint.
 

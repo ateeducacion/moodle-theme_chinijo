@@ -66,7 +66,7 @@ registra diagnósticos ni envía el texto a servicios de voz externos.
 ## Probarlo
 
 1. Abre la [demo completa de Moodle Playground](https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprints%2Fchinijo-full-demo.blueprint.json).
-   Entrarás como administrador.
+   Entrarás como `admin`. En **Mis cursos** encontrarás **Year 1 classroom (Chinijo demo)**.
 2. Cierra sesión y entra como `student1` con la contraseña `Chinijo-demo-1234`.
    Usa estas credenciales solo en la demo.
 3. Abre el curso de ejemplo. Pulsa **Empezar** para ir a la primera actividad

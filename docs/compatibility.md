@@ -44,6 +44,7 @@ contents everywhere; only its install path changes:
 | Colour modes | — | — | Experimental light/dark (`data-bs-theme`, MDL-68037), off by default | High contrast pins `light` after Boost's listener (hook priority 0); covered by `hook_callbacks_test`. |
 | Default font | system-ui | system-ui | Noto Sans (self-hosted by Boost, MDL-88412) | The "easy to read" choice overrides `font-family`; icon fonts are untouched. |
 | Course index drawer header | dropdown | dropdown | single collapse/expand toggle (MDL-89050) | Not overridden. |
+| My courses in primary navigation | Shown unless removed by the theme | As in 4.5 until 5.2, which also checks `enablemycourses` | Checks `enablemycourses` | Both [Playground blueprints](playground.md) enable this page explicitly. Installing the theme leaves site navigation settings alone. |
 | Login form template | `theme_boost/loginform` | same | moved to core (MDL-89196) | Not overridden; the toolbar is added through a hook. |
 | `core/fetch` | AMD module | AMD | ESM build (`lib/js/esm`) | Used only indirectly through `core_user/repository`. |
 | User preference REST route | `/api/rest/v2/user/current/preferences` | same | same | `setUserPreferences()` needs `userid: 0`; a `null` value returns HTTP 500 on 5.3, so defaults are sent as the value `default`. |

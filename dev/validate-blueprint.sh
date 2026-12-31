@@ -4,7 +4,7 @@
 # 1. Every blueprint against ATE's official JSON schema (downloaded fresh, never vendored), with ajv-cli.
 # 2. The portable blueprint.json with erseco/alpine-moodle's own runner validator, which rejects steps
 #    that the Docker runner cannot execute (browser-only steps belong in blueprints/).
-# 3. Project rules: the theme is installed from this repository and activated, both as critical steps.
+# 3. Project rules: install and activate the theme, then enrol the administrator in the demo course.
 #
 # Needs Docker and network access. Exits non-zero on any failure.
 set -eu
@@ -45,6 +45,17 @@ for blueprint in "$ROOT/blueprint.json" "$ROOT"/blueprints/*.json; do
         }
         if (steps.indexOf(theme) < steps.indexOf(install)) {
             errors.push("setTheme must come after installMoodlePlugin");
+        }
+        const course = steps.findIndex((s) => s.step === "createCourse" && s.shortname === "CHINIJO-DEMO");
+        const enrol = steps.findIndex((s) => s.step === "enrolUser" && s.username === "admin" &&
+            s.course === "CHINIJO-DEMO" && s.role === "editingteacher");
+        const login = steps.findIndex((s) => s.step === "login" && s.username === "admin");
+        const mycourses = steps.findIndex((s) => s.step === "setConfig" && s.name === "enablemycourses" && s.value === "1");
+        if (mycourses < 0 || mycourses >= login) {
+            errors.push("Enable My courses before logging in");
+        }
+        if (course < 0 || enrol <= course || login <= enrol) {
+            errors.push("Enrol admin as an editing teacher in CHINIJO-DEMO before logging in");
         }
         if (!bp.preferredVersions || bp.preferredVersions.moodle !== "5.3") {
             errors.push("preferredVersions.moodle must be 5.3");

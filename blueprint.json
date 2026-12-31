@@ -30,6 +30,11 @@
     },
     {
       "step": "setConfig",
+      "name": "enablemycourses",
+      "value": "1"
+    },
+    {
+      "step": "setConfig",
       "name": "enablecompletion",
       "value": "1"
     },
@@ -69,6 +74,12 @@
       "email": "student2@example.com",
       "firstname": "Sara",
       "lastname": "Alumna (demo)"
+    },
+    {
+      "step": "enrolUser",
+      "username": "admin",
+      "course": "CHINIJO-DEMO",
+      "role": "editingteacher"
     },
     {
       "step": "enrolUser",

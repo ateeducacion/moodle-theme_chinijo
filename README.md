@@ -67,7 +67,7 @@ no text to external speech services.
 ## Try it in Moodle Playground
 
 1. Open the [full demo with activities, pictograms and progress](https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprints%2Fchinijo-full-demo.blueprint.json).
-   It starts with the administrator account.
+   You start as `admin`. Open **My courses** to find **Year 1 classroom (Chinijo demo)**.
 2. Log out and sign in as `student1` with the password `Chinijo-demo-1234`.
    Use these credentials only in the disposable demo.
 3. Open **Year 1 classroom (Chinijo demo)**. Select **Start** or mark an
