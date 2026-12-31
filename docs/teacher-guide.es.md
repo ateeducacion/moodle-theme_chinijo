@@ -13,24 +13,28 @@ se organiza y se escribe el curso.
   animaciones y si quiere oír sonidos. Arriba hay combinaciones listas para usar
   («Leer mejor», «Ver mejor», «Más calma»). **Tú no puedes cambiar estos ajustes
   a nadie**, ni conviene pedir información sobre ellos: son decisiones personales.
-- **Página del curso como un aula**: un saludo («¡Hola, Leo!»), la **pizarra
-  «Hoy toca»** (la primera actividad que le falta, con lo que hay que hacer y un
-  botón amarillo grande «Empezar») y **Mi camino** (las
-  actividades en el orden del curso, con su pictograma y si están hechas, son la de
-  «Ahora», faltan o todavía no se pueden abrir) y «2 de 5 actividades hechas».
-  Solo aparece si el curso tiene activado el seguimiento de finalización, y solo
-  cuenta las actividades que tienen una condición de finalización: **el orden del
-  curso es el orden del camino**. Si hay muchas actividades, el camino muestra
-  siete alrededor de la siguiente e indica cuántas quedan antes y después.
-- **Fichas de actividad**: cada sección lleva una franja de color, y cada
-  actividad un icono grande y, encima del nombre, un verbo que dice qué se hace en
-  ella: «Leer» (página, libro, archivo, enlace…), «Entregar» (tarea), «Responder»
-  (cuestionario, lección, encuesta), «Hablar» (foro, chat, videoconferencia),
-  «Elegir» (consulta) o «Practicar» (H5P, SCORM). Las **áreas de texto y medios
-  (etiquetas)** se ven como una nota tuya: úsalas para avisos cortos.
-- **En cada actividad**: un botón grande «Volver al curso», el progreso y, si el
-  dispositivo tiene una voz instalada en el idioma de la página, un botón
-  «Escuchar» que lee el contenido. Escribe enunciados que se entiendan al oírlos.
+- **Mis cursos** muestra el nombre completo y la imagen del curso. Si no subes
+  una, Chinijo elige un dibujo según el identificador del curso. El mismo
+  color aparece en la cabecera del curso, los títulos de sección y los iconos.
+- **Hoy toca** propone la primera actividad pendiente que se puede abrir.
+  El botón azul «Empezar» lleva directamente a ella.
+- **Mi camino** sigue el orden que hayas dado a las actividades. Cada parada
+  indica «Hecho», «Ahora», «Falta» o «Todavía no». En una sección larga se
+  ven hasta siete paradas y cuántas quedan antes y después. El contador
+  indica, por ejemplo, «2 de 5 actividades hechas». Para que aparezcan el
+  camino y el contador, activa el seguimiento de finalización. Solo cuentan
+  las actividades para las que hayas definido una condición de finalización.
+  Cuando todas están hechas, aparece «Todo hecho». Si Moodle da por terminado
+  el curso antes, el contador sigue mostrando las actividades que quedan.
+- **Cada actividad** lleva un icono grande y un verbo encima del nombre.
+  Por ejemplo, «Leer» en un libro, «Entregar» en una tarea, «Responder» en
+  un cuestionario, «Hablar» en un foro o «Elegir» en una consulta. Las
+  **áreas de texto y medios (etiquetas)** tienen aspecto de nota y sirven
+  para avisos cortos.
+- **Al abrir una actividad**, la flecha con el nombre del curso permite
+  volver a la lista. Junto al progreso aparece «Escuchar» si el dispositivo
+  tiene una voz instalada en el idioma de la página. Escribe enunciados
+  que se entiendan al oírlos.
 - **Ánimo al terminar**: al pulsar «Marcar como hecho», aparece «¡Muy bien, Leo!»
   con lo que lleva hecho y un botón «Seguir» a la siguiente actividad, después de
   que Moodle lo haya guardado. Solo suena si el alumno activó los sonidos.
@@ -111,9 +115,9 @@ pictogramas». No subas imágenes que no tengas permiso para usar.
 
 Cómo los ve el alumnado con Chinijo:
 
-- **Tarea**: encima de tus instrucciones aparecen tres pasos, «1 Lee», «2 Haz tu
-  trabajo» y «3 Entrégalo», y una frase que dice si ya lo ha entregado. Salen del
-  estado real de su envío en Moodle. Si activas «Requerir que los estudiantes
+- En la **tarea**, encima de tus instrucciones aparecen «1 Leer», «2 Hacer»
+  y «3 Entregar». Moodle indica si el alumno ya ha entregado su trabajo.
+  Si activas «Requerir que los estudiantes
   pulsen el botón de envío», el alumno verá «Tu trabajo está guardado, pero
   todavía no lo has entregado» hasta que lo envíe: para los más pequeños suele ser
   más sencillo **desactivarlo**.

@@ -1,7 +1,8 @@
 # Third-party material and licences
 
-Chinijo's own code, documentation and graphics are released under the GNU GPL
-version 3 or later (see `LICENSE`). The following material is not original work.
+Chinijo's own code, documentation and graphics, including the five original
+illustrations in `pix/courses/`, are released under the GNU GPL version 3 or
+later (see `LICENSE`). The table lists third-party material.
 
 | Material | Location | Licence | Source | Notes |
 |---|---|---|---|---|

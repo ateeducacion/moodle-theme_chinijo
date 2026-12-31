@@ -10,18 +10,27 @@ apoyo educativo (NEAE): páginas tranquilas, texto y zonas de pulsación más
 grandes, ajustes de visualización personales, progreso del curso y apoyo con
 pictogramas, sin quitar ninguna función de Moodle.
 
-![Chinijo en Moodle 5.3: página de un curso de demostración que saluda al alumno, con «Lo siguiente» (la próxima actividad y un botón grande Empezar), «Mi camino» de la sección actual con pictogramas y el estado de cada actividad, y el control de ajustes de visualización en la barra superior](docs/screenshots/chinijo-course.png)
+![Curso de Educación Artística en Moodle 5.3 con saludo, cabecera ilustrada, botón azul «Empezar» y cuatro paradas de «Mi camino»](docs/screenshots/chinijo-course-es.png)
 
-*Captura real del tema en Moodle 5.3 con datos sintéticos de demostración. Más:
-[página de actividad](docs/screenshots/chinijo-activity.png),
-[ánimo al marcar una actividad como hecha](docs/screenshots/chinijo-encouragement.png),
-[ajustes de visualización](docs/screenshots/chinijo-display-settings.png),
-[alto contraste con texto grande y letra escolar](docs/screenshots/chinijo-course-high-contrast.png).*
+*Capturas de Moodle 5.3 con cinco cursos de ejemplo en español y alumnado ficticio.*
 
-> **Estado:** versión de desarrollo 0.3.1 (alfa). Las comprobaciones automáticas
-> pasan en local y en GitHub Actions de Moodle 4.5 a 5.3 (Behat y axe-core en 4.5 y 5.3). Quedan **pendientes** las pruebas manuales
-> de accesibilidad con lectores de pantalla y dispositivos y las pruebas en la
-> preproducción de EVAGD.
+[Mis cursos](docs/screenshots/chinijo-my-courses-es.png) ·
+[Curso completo](docs/screenshots/chinijo-course-full-es.png) ·
+[Curso en el móvil](docs/screenshots/chinijo-course-mobile-es.png) ·
+[Tarea](docs/screenshots/chinijo-activity-es.png) ·
+[Todo hecho](docs/screenshots/chinijo-completed-es.png)
+
+*Demostración en inglés generada con `make seed` y `make screenshot`.*
+
+[Cuestionario](docs/screenshots/chinijo-quiz.png) ·
+[Pasos de la tarea](docs/screenshots/chinijo-activity.png) ·
+[Mensaje de ánimo](docs/screenshots/chinijo-encouragement.png) ·
+[Cómo lo veo](docs/screenshots/chinijo-display-settings.png) ·
+[Alto contraste con texto grande y letra escolar](docs/screenshots/chinijo-course-high-contrast.png)
+
+> **Versión de desarrollo 0.4.0 (alfa).** Los resultados locales se recogen en
+> [Verificación](README.md#verification). Quedan pendientes las pruebas manuales
+> con lectores de pantalla y dispositivos y la revisión en preproducción de EVAGD.
 
 ## Funciones
 
@@ -35,15 +44,15 @@ pictogramas, sin quitar ninguna función de Moodle.
   preferencias propias de cada usuario (solo durante la sesión para invitados);
   **nadie puede fijarlas a otra persona**. Diálogo accesible con teclado desde la
   barra superior y la página de acceso, y una página que funciona sin JavaScript.
-- **Página del curso como un aula de Primaria**: saludo, **Hoy toca** en una
-  pizarra (la próxima actividad, qué hay que hacer en ella y un botón amarillo
-  grande «Empezar») y **Mi camino** (las actividades en el orden del curso, con
-  sus pictogramas y su estado: hecho, ahora, falta, todavía no), con los datos de
-  finalización de Moodle (las mismas cifras que el área personal) y actualizado
-  solo cuando Moodle confirma el cambio. Fuera del modo edición: secciones con una
-  franja de color, actividades como fichas con un icono grande y un verbo («Leer»,
-  «Entregar», «Responder», «Hablar», «Elegir», «Practicar»), etiquetas como notas
-  del profesorado y títulos en Andika.
+- **Mis cursos** muestra el nombre completo, la imagen y el progreso. El
+  identificador del curso elige uno de cinco colores y dibujos. Si el profesorado
+  sube una imagen, se usa en la tarjeta. Para ver los mismos dibujos en las
+  páginas personales, activa Chinijo como tema del sitio.
+- **En el curso**, la cabecera, los títulos de sección y los iconos comparten
+  color. **Hoy toca** y **Mi camino** forman una tarjeta con un botón azul
+  «Empezar». Cuando Moodle confirma un cambio, se actualizan la siguiente
+  actividad, las paradas, el contador y las filas. Los verbos indican qué hacer.
+  Se conservan las fechas, las restricciones, las notas y el modo edición de Boost.
 - **Actividades de Moodle para los más pequeños**: la tarea muestra tres pasos
   (leer, hacer, entregar) y si ya se ha entregado; las respuestas del cuestionario
   y las opciones de la consulta son fichas grandes que se pulsan en cualquier
@@ -51,7 +60,7 @@ pictogramas, sin quitar ninguna función de Moodle.
   encuentra la búsqueda y la suscripción en «Más opciones», en la misma página;
   libros y páginas con texto grande y botones de capítulo grandes. No se quita
   nada de la interfaz de Moodle.
-- **Páginas de actividad**: un enlace grande «Volver al curso», el progreso y un
+- **Páginas de actividad**: un enlace de vuelta con el nombre del curso, el progreso y un
   botón **Escuchar** que lee la página con una voz instalada en el dispositivo (no
   aparece si no hay ninguna; no se envía nada a ningún servicio).
 - **Ánimo** al marcar una actividad como hecha, con un enlace a la siguiente; no
@@ -92,7 +101,7 @@ Procedimiento completo para EVAGD (preproducción, actualización y marcha atrá
 
 [Demo en Moodle Playground](https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprint.json)
 (funciona cuando el tema esté publicado en la rama `main` de GitHub). La demo
-entra como `admin`; para ver lo que ve el alumnado («Lo siguiente», «Mi camino»),
+entra como `admin`; para ver lo que ve el alumnado («Hoy toca», «Mi camino»),
 cierra sesión y entra como `student1`. Cuentas de demostración desechables:
 `admin`, `student1`, `student2`, `teacher1`; contraseña `Chinijo-demo-1234`.
 
@@ -101,7 +110,7 @@ cierra sesión y entra como `student1`. Cuentas de demostración desechables:
 Requisitos: Docker con Compose v2, GNU Make y un intérprete POSIX.
 
 ```sh
-make up                      # Moodle 5.3 + PostgreSQL 17 con el tema montado y activo
+make up                      # Moodle 5.3 + PostgreSQL 19 con el tema montado y activo
 make seed                    # datos sintéticos de demostración
 make up MOODLE_VERSION=4.5   # LTS anterior
 make lint && make test && make coverage
@@ -112,18 +121,21 @@ Antes de cambiar código, lee [AGENTS.md](AGENTS.md) y [CONTRIBUTING.md](CONTRIB
 
 ## Accesibilidad
 
-Objetivo: WCAG 2.2 AA, EN 301 549 v3.2.1, RD 1112/2018 y WAI-ARIA 1.2. Las
-pruebas automáticas (axe-core) no demuestran por sí solas la conformidad; la
-revisión manual está pendiente. Ver [docs/accessibility.md](docs/accessibility.md),
-[docs/accessibility-audit.md](docs/accessibility-audit.md) y el borrador de
-[declaración de accesibilidad](docs/accessibility-statement-draft.es.md).
+El objetivo es cumplir WCAG 2.2 AA, EN 301 549 v3.2.1, RD 1112/2018 y
+WAI-ARIA 1.2. Pasaron los 12 escenarios de accesibilidad en Moodle 4.5,
+5.1, 5.2 y 5.3. En 5.0.12 fallaron tres escenarios por dos problemas de
+TinyMCE y Libro que también se reprodujeron con Boost. La
+[auditoría](docs/accessibility-audit.md) recoge los resultados y las
+comprobaciones manuales pendientes. Las pruebas automáticas por sí solas
+no demuestran la conformidad. Consulta la [guía de accesibilidad](docs/accessibility.md)
+y el borrador de [declaración de accesibilidad](docs/accessibility-statement-draft.es.md).
 
 ## Licencia
 
 © 2026 Área de Tecnología Educativa (ATE), Consejería de Educación, Gobierno de
 Canarias. Licencia [GNU GPL versión 3 o posterior](LICENSE). Basado en el tema
-Boost de Moodle. Tipografía Atkinson Hyperlegible (Braille Institute of America,
-licencia SIL OFL 1.1). Los pictogramas que se usen en los cursos pertenecen a sus
+Boost de Moodle. Tipografías Andika (SIL International) y Atkinson Hyperlegible
+(Braille Institute of America), ambas con licencia SIL OFL 1.1. Los pictogramas que se usen en los cursos pertenecen a sus
 autores y conservan sus licencias (por ejemplo, ARASAAC, CC BY-NC-SA 4.0).
 
 Vulnerabilidades: [SECURITY.md](SECURITY.md).

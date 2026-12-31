@@ -98,6 +98,23 @@ class behat_theme_chinijo extends behat_base {
     }
 
     /**
+     * Moodle 5.0 labels this link with the direction alone. The other branches include the chapter title.
+     *
+     * @Then the next book chapter link should use Moodle's label for :chapter
+     * @param string $chapter Title of the next chapter.
+     */
+    public function the_next_book_chapter_link_should_use_moodles_label_for(string $chapter): void {
+        $expected = moodle_major_version() === '5.0'
+            ? get_string('navnext', 'mod_book')
+            : get_string('navnexttitle', 'mod_book', $chapter);
+        $link = $this->find('css_element', '#mod_book-chaptersnavigation a.btn-next');
+        $actual = $link->getAttribute('aria-label');
+        if ($actual !== $expected) {
+            throw new ExpectationException("Expected the next chapter label '$expected', got '$actual'", $this->getSession());
+        }
+    }
+
+    /**
      * Check that an element is at least the given size in CSS pixels in both directions (WCAG 2.5.8 targets).
      *
      * @Then the :element :selectortype should be at least :size pixels wide and high

@@ -13,32 +13,37 @@ years of Primary Education and for learners with specific educational support
 needs (NEAE): calm pages, larger text and targets, personal display settings,
 course progress and pictogram support, while keeping every Moodle feature.
 
-![Chinijo on Moodle 5.3: a demo course page greeting the learner, with "Up next" on a chalkboard (the next activity, what to do in it and a large Start button), "My path" for the current section with pictograms and the state of each activity, and the "Display settings" control in the navbar](docs/screenshots/chinijo-course.png)
+![Demo course in Moodle 5.3 with a greeting, illustrated banner, blue Start button and four stops in My path](docs/screenshots/chinijo-course.png)
 
-*Real screenshot of the theme on Moodle 5.3 with synthetic demo data
-(`make seed`, `make screenshot`). More:
-[assignment with its steps](docs/screenshots/chinijo-activity.png),
-[quiz question](docs/screenshots/chinijo-quiz.png),
-[encouragement after marking an activity as done](docs/screenshots/chinijo-encouragement.png),
-[display settings dialogue](docs/screenshots/chinijo-display-settings.png),
-[high contrast with large text and school letters](docs/screenshots/chinijo-course-high-contrast.png).*
+*Captured on Moodle 5.3 with synthetic data (`make seed`, `make screenshot`).*
 
-> **Status:** development version 0.3.1 (alpha). Automated checks pass locally
-> and in GitHub Actions on Moodle 4.5 to 5.3 (see [Verification](#verification)). Manual
-> accessibility checks with screen readers and devices and tests on EVAGD
-> pre-production are **pending**.
+The Spanish sample shows [all five illustrations in My courses](docs/screenshots/chinijo-my-courses-es.png),
+[the full course](docs/screenshots/chinijo-course-full-es.png),
+[the mobile layout](docs/screenshots/chinijo-course-mobile-es.png) and
+[a completed path](docs/screenshots/chinijo-completed-es.png).
+
+[Assignment steps](docs/screenshots/chinijo-activity.png) ·
+[Quiz question](docs/screenshots/chinijo-quiz.png) ·
+[Encouragement after completing an activity](docs/screenshots/chinijo-encouragement.png) ·
+[Display settings](docs/screenshots/chinijo-display-settings.png) ·
+[High contrast with large text and school letters](docs/screenshots/chinijo-course-high-contrast.png)
+
+> **Development version 0.4.0 (alpha).** See [Verification](#verification)
+> for local results. Manual accessibility checks with screen readers and
+> devices and the EVAGD pre-production review are pending.
 
 ## Features
 
 | Feature | Status |
 |---|---|
 | **Display settings** for each person: ready-made combinations (as usual, easier to read, easier to see, calmer); high contrast; text size (normal, large, extra large, huge); easy-to-read typeface (Atkinson Hyperlegible) or school letters (Andika); space between letters, words and lines up to the WCAG 2.2 text-spacing values; reduce animations (the system `prefers-reduced-motion` is always honoured); sounds (off by default). Large tiles that show what each choice does. Stored as the user's own Moodle preferences, session-only for guests; nobody can set them for someone else. Keyboard-accessible dialogue from the navbar (and the login page), and a page that works without JavaScript. | Implemented |
-| **Course page as a primary classroom**: a greeting, **Up next** on a chalkboard (the next activity to do, what to do in it and a large yellow Start button) and **My path** (the activities in course order with their pictograms and their state: done, now, to do, not yet), from Moodle's completion data, the same figures as the dashboard; updated only after Moodle confirms a change. Outside edit mode: sections with a band of colour, activities as cards with a large icon tile and a verb ("Read", "Hand in", "Answer", "Talk", "Choose", "Practise"), labels as the teacher's notes, headings in Andika. | Implemented |
-| **Moodle's activities for young learners**: assignments show three steps (read, do, hand in) and whether the work has been handed in; quiz answers and choice options are large cards that can be pressed anywhere; forum posts are large cards with a Reply button, and learners find search and subscription behind "More options" on the same page (no global "advanced mode"); books and pages in large text with large chapter buttons; links and files open with one large button; the page's main action is at least 60 px high. Nothing of Moodle's interface is removed. | Implemented |
-| **Activity pages**: a large "Back to the course" link, the progress and a **Listen** button that reads the page with a voice installed on the device (hidden when there is none; nothing is sent anywhere). | Implemented |
+| **My courses** shows the full name, a 2:1 image and progress. Five original illustrations identify courses by id. Teachers can supply their own card image. Use Chinijo as the site theme for consistent generated images on personal pages. | Implemented |
+| **Course page** greets the learner in the course colour. **Up next** and **My path** share a card with one large blue Start button. Confirmed changes update the count, next activity, stops and rows together. Activities retain the teacher's notes, dates and restrictions. Editing uses Boost's controls. | Implemented |
+| **Moodle's activities for young learners**: assignments show three steps (read, do, hand in) and whether the work has been handed in; quiz answers and choice options are large cards that can be pressed anywhere; forum posts are large cards with a Reply button, and learners find search and subscription behind "More options" on the same page (no global "advanced mode"); books and pages in large text with large chapter buttons; links and files open with one large button; the page's main action is at least 72 px high. Nothing of Moodle's interface is removed. | Implemented |
+| **Activity pages**: a return link with the course name, the progress and a **Listen** button that reads the page with a voice installed on the device (hidden when there is none; nothing is sent anywhere). | Implemented |
 | **Encouragement** after marking an activity as done, with a link to the next one; it does not take the focus or block the page; a short chime only if the learner turned sounds on. | Implemented |
 | **Pictograms** that teachers add to sections and activities (PNG, JPEG or WebP; text alternative; author and licence shown as credits; included in course backups). Names are always kept. No pictogram is bundled. | Implemented (sections and activities; not for buttons) |
-| Accessible defaults: 16 px text, 44 px targets, visible focus ring, underlined links in text, emphasised primary buttons, clear error messages, course index names that wrap, forced-colours support. | Implemented |
+| Accessible defaults: 18 px text, 44 px targets, visible focus ring, underlined links in text, emphasised primary buttons, clear error messages, course index names that wrap, forced-colours support. | Implemented |
 | English and Spanish interface. | Implemented |
 
 What the theme does **not** do: it does not change Moodle's permissions,
@@ -125,7 +130,7 @@ else runs in containers.
 
 ```sh
 cp .env.example .env            # optional: port, development credentials
-make up                         # Moodle 5.3 + PostgreSQL 17, theme installed and active
+make up                         # Moodle 5.3 + PostgreSQL 19, theme installed and active
 make seed                       # synthetic users, Primary demo course, pictograms, progress
 open http://localhost:8080      # student1 / teacher1 / admin, password in .env.example or above
 make up MOODLE_VERSION=4.5      # previous LTS (separate data); also 5.0, 5.1, 5.2
@@ -153,7 +158,7 @@ templates and SCSS show after `make install` (purges caches). JavaScript in
 | `make reset CONFIRM=yes` | Deletes the stack's volumes for `MOODLE_VERSION` |
 
 Tests run in a development-only container (`dev/ci/`: Moodle HQ's PHP image,
-moodle-plugin-ci 4.5.11, PostgreSQL 17, Selenium Chromium). The first run of each
+moodle-plugin-ci 4.5.11, PostgreSQL 19, Selenium Chromium). The first run of each
 Moodle branch clones and installs Moodle (several minutes); later runs reuse it.
 
 **Troubleshooting**
@@ -168,30 +173,35 @@ Read [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before changi
 
 ## Verification
 
-Version 0.3.1 (2026-10-13): local runs on the branch of its pull request; GitHub
-Actions run the full matrix (Moodle 4.5 to 5.3, PostgreSQL and MariaDB, all Behat
-features) on the pull request. Version 0.3.0 passed all 21 checks on pull request #8.
+Local results for **0.4.0** on 2026-12-31. The Docker test runner used
+PostgreSQL 19 and Chromium 156. The logs under `build/` are local artefacts.
 
-| Check | Moodle / PHP / DB | Result | Evidence |
-|---|---|---|---|
-| `make lint` | 5.3 / 8.4 / PostgreSQL 18.6 | Pass (PHPMD: advisory notes only) | `build/lint-53.log` |
-| `make lint` | 4.5.15 / 8.3 / PostgreSQL 18.6 | Pass (PHPMD: advisory notes only) | `build/lint-45.log` |
-| `make test-unit` | 5.3 / 8.4 / PostgreSQL 18.6 | 85 tests, 890 assertions, pass | `build/test-unit-53.log` |
-| `make test-unit` | 4.5.15 / 8.3 / PostgreSQL 18.6 | 85 tests, 888 assertions, 1 skipped (Boost colour modes exist only in 5.3), pass | `build/test-unit-45.log` |
-| `make coverage` (PHPUnit 11.5 with PCOV) | 5.3 / 8.4 / PostgreSQL 18.6 | 96.61 % of 708 lines (`classes/`, `backup/`, `lib.php`) | `build/coverage-53.log` |
-| `make test-a11y` (axe-core scenarios) | 5.3 and 4.5.15 / Chromium 152 | 11 scenarios, 179 steps, pass on each | `build/a11y-53.log`, `build/a11y-45.log` |
-| Upgrade from 0.3.0 | 5.3 and 4.5.15 development sites | The upgrade deletes the FEDER settings and the uploaded emblem; the theme settings show the General and Advanced tabs | console |
-| `make security` | — | Semgrep: 0 findings (171 rules, 113 files); gitleaks 8.30.1: no leaks | `build/security/` |
-| `make validate-blueprint` | — | Both blueprints valid (official schema; alpine-moodle validator) | `build/lint-53.log` |
-| `make package` | — | `theme_chinijo-0.3.1-2026101300.zip`, 89 files, single `chinijo/` directory | `build/*.zip` |
-| Full Moodle Playground demo | moodle-playground.com, Moodle 5.3 / PHP 8.4 | The README link runs its 28 steps without errors, including the "Animals" section | browser |
+| Check | Moodle 4.5.17+ · PHP 8.3 | Moodle 5.3.2+ · PHP 8.4 |
+|---|---|---|
+| `make lint` | Passed | Passed |
+| `make test` · PHPUnit | 91 tests, 949 assertions, one skip | 91 tests, 951 assertions, all passed |
+| `make test` · Behat | 48 scenarios, 751 steps passed | 48 scenarios, 751 steps passed |
+| `make test-a11y` · axe-core | 12 scenarios, 198 steps passed | 12 scenarios, 198 steps passed |
+| `make coverage` · PCOV | 721 of 745 lines (96.78 %) | 721 of 745 lines (96.78 %) |
 
-Not run locally for 0.3.1: the Behat features without the `@accessibility` tag and
-PHPUnit on 5.0–5.2 (GitHub Actions run them).
+The skipped test requires Boost's 5.3 colour modes. PHPMD returned advisory
+notes on both versions. Lint validated the language packs and both Playground
+blueprints. `make fix` rebuilt the AMD modules with Moodle 5.3 Grunt.
 
-Coverage measures PHP logic only. Templates, SCSS, JavaScript behaviour and
-accessibility are covered by Behat, axe-core and manual review, not by PHP line
-coverage.
+Moodle 5.0.12, 5.1.10+ and 5.2.6+ passed the plugin's static checks,
+PHPUnit (949 assertions, one skip) and all 36 functional Behat scenarios
+on PHP 8.3. All 12 accessibility scenarios passed on 5.1 and 5.2. On 5.0,
+nine passed and three failed. [The same two issues were reproduced with
+Boost](docs/accessibility-audit.md#additional-checks-on-intermediate-versions).
+
+The local development sites (4.5.15 and 5.3.0) were upgraded from Chinijo
+0.3.1. The [accessibility audit](docs/accessibility-audit.md) records the
+browser checks, measured sizes, zoom and remaining manual work. PHP line
+coverage measures the plugin logic in `classes/`, `backup/` and `lib.php`.
+
+`make package` produced `theme_chinijo-0.4.0-2026123100.zip` with 97 files
+under a single `chinijo/` directory and a separate SHA-256 checksum.
+GitHub Actions and the MariaDB jobs have not run for this local branch.
 
 ## Accessibility
 

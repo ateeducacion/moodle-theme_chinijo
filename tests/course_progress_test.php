@@ -180,6 +180,32 @@ final class course_progress_test extends \advanced_testcase {
     }
 
     /**
+     * A course can be complete even when an optional activity is still available.
+     */
+    public function test_course_completion_keeps_the_activity_count(): void {
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course(['enablecompletion' => 1]);
+        $student = $generator->create_and_enrol($course, 'student');
+        $page = $generator->create_module('page', ['course' => $course->id, 'completion' => COMPLETION_TRACKING_MANUAL]);
+        $this->setUser($student);
+        $completion = new \completion_completion(['course' => $course->id, 'userid' => $student->id]);
+        $completion->mark_complete();
+
+        $path = $this->get_page_renderer($course, 'course-view-topics')->course_content_header();
+        $cm = get_fast_modinfo($course)->get_cm($page->cmid);
+        $bar = $this->get_page_renderer($course, 'mod-page-view', $cm)->course_header();
+        foreach ([$path, $bar] as $html) {
+            $this->assertStringContainsString(get_string('progress_coursecomplete', 'theme_chinijo'), $html);
+            $this->assertStringContainsString(
+                get_string('path_summary', 'theme_chinijo', ['completed' => 0, 'total' => 1]),
+                $html
+            );
+        }
+        $this->assertStringContainsString('theme-chinijo-next__start', $path);
+        $this->assertStringNotContainsString('theme-chinijo-next--done', $path);
+    }
+
+    /**
      * Activity pages get the bar with the way back to the course, the progress and the "Listen" button.
      */
     public function test_activity_page(): void {

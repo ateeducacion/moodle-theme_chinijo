@@ -80,23 +80,18 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string HTML.
      */
     public function course_header() {
-        global $USER;
-
         $output = parent::course_header();
-        $personal = in_array($this->page->pagelayout, ['mycourses', 'mydashboard'], true);
-        $coursehome = $this->is_course_home();
-        if ((!$personal && !$this->is_decorated_course_page()) || ($coursehome && $this->page->user_is_editing())) {
+        if (in_array($this->page->pagelayout, ['mycourses', 'mydashboard'], true)) {
+            return $output . $this->render_greeting();
+        }
+        if (!$this->is_decorated_course_page()) {
             return $output;
         }
-        if (($personal || $coursehome) && isloggedin() && !isguestuser()) {
-            $output .= $this->render_from_template('theme_chinijo/greeting', [
-                'greeting' => get_string('greeting', 'theme_chinijo', $USER->firstname),
-            ]);
-        }
-        if ($personal) {
-            return $output;
-        }
-        if ($coursehome) {
+        if ($this->is_course_home()) {
+            if ($this->page->user_is_editing()) {
+                return $output;
+            }
+            $output .= $this->render_greeting();
             $modnames = array_keys(get_fast_modinfo($this->page->course)->get_used_module_names());
             $this->page->requires->js_call_amd('theme_chinijo/activity_cards', 'init', [
                 activity_verbs::get_labels($modnames),
@@ -110,6 +105,22 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $this->page->requires->js_call_amd('theme_chinijo/completion_feedback', 'init');
 
         return $output . pictogram_display::render_page_data($this->page);
+    }
+
+    /**
+     * Greet the signed-in learner above the page title.
+     *
+     * @return string HTML.
+     */
+    protected function render_greeting(): string {
+        global $USER;
+
+        if (!isloggedin() || isguestuser()) {
+            return '';
+        }
+        return $this->render_from_template('theme_chinijo/greeting', [
+            'greeting' => get_string('greeting', 'theme_chinijo', $USER->firstname),
+        ]);
     }
 
     /**

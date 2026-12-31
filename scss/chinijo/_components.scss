@@ -275,7 +275,13 @@
     stroke-linejoin: round;
 }
 
-// Progress bar of the activity bar.
+// Course completion and the activity count can differ.
+.theme-chinijo-progress__done {
+    display: block;
+    color: $chinijo-progress;
+    font-weight: 700;
+}
+
 .theme-chinijo-progress__bar {
     display: block;
     width: 100%;
@@ -341,6 +347,7 @@
 }
 
 .theme-chinijo-activity-bar__progress {
+    flex: 1 1 9rem;
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -466,6 +473,21 @@
     .theme-chinijo-cheer__body {
         grid-row: 2;
         grid-column: 1 / -1;
+    }
+}
+
+// At high zoom keep Close in view and give the focused action room for its outline.
+@media (max-height: 32rem) {
+    .theme-chinijo-cheer {
+        bottom: .5rem;
+    }
+
+    .theme-chinijo-cheer__card {
+        padding-block: .5rem;
+
+        &:has(:focus-visible) {
+            max-height: calc(100vh - 1rem);
+        }
     }
 }
 

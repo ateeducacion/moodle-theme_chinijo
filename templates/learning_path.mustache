@@ -74,13 +74,13 @@
     {{/alldone}}
     <div class="theme-chinijo-path__header">
         <h2 class="theme-chinijo-path__title" id="theme-chinijo-path-title-{{courseid}}">{{#str}}path_title, theme_chinijo{{/str}}</h2>
-        <p class="theme-chinijo-path__summary" data-region="theme_chinijo-progress-label">
+        <p class="theme-chinijo-path__summary">
             {{#coursecomplete}}
-                <span class="theme-chinijo-progress__done">{{#str}}progress_coursecomplete, theme_chinijo{{/str}}</span>
+                <span class="theme-chinijo-progress__done"><span aria-hidden="true">✓</span> {{#str}}progress_coursecomplete, theme_chinijo{{/str}}</span>
             {{/coursecomplete}}
-            {{^coursecomplete}}
-                {{#str}}path_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}
-            {{/coursecomplete}}
+            {{#total}}
+                <span data-region="theme_chinijo-progress-label">{{#str}}path_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}</span>
+            {{/total}}
         </p>
     </div>
     {{#hasitems}}

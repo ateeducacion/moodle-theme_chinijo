@@ -6,6 +6,25 @@ semantic versioning (`$plugin->release`).
 
 ## [Unreleased]
 
+## [0.4.0] - development version 2026123100, alpha
+
+### Added
+- Five original GPL illustrations and a matching colour for each course id.
+  My courses respects uploaded pictures, shows full course names and includes
+  a progress bar with a localised percentage and a completion label.
+- Regression tests for course identities, image priority, editing, personal
+  pages, responsive targets and live completion changes.
+
+### Changed
+- The illustrated course banner greets the learner. Up next and My path share
+  one card. A single blue Start button opens the next available activity.
+  The count, path and rows follow Moodle's confirmed completion changes.
+- Learners find secondary course destinations in More. The activity bar now
+  leads back to the course by name above the heading. Assignment steps,
+  answer cards and primary controls have larger targets.
+- High contrast and forced colours remove decorative course images. Dark mode
+  uses the course tint for headings. Course editing keeps Boost's controls.
+
 ## [0.3.1] - not released yet (development version 2026101300, alpha)
 
 ### Removed
@@ -25,13 +44,8 @@ semantic versioning (`$plugin->release`).
 ## [0.3.0] - not released yet (development version 2026101200, alpha)
 
 ### Added
-- The course page as a primary classroom: "Up next" is a chalkboard with a
-  yellow chalk "Start" button (the only yellow button; every other main action
-  stays blue), each section has a coloured band at its top, activities are cards
-  with a large icon tile tinted by the activity purpose and a verb above the name
-  ("Read", "Hand in", "Answer", "Talk", "Choose", "Practise"), and labels look
-  like the teacher's notes. Only outside edit mode; nothing of the course page is
-  hidden.
+- The first classroom design added an activity verb above the name,
+  distinct section headings and teacher notes outside editing mode.
 - Assignments: three steps above the instructions (Read, Do your work, Hand it in)
   and a sentence that says whether the work has been handed in, both from the
   learner's own submission status.

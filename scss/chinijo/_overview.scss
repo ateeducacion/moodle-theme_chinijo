@@ -25,6 +25,7 @@ body.path-my #page.drawers .main-inner {
 
     .course-card .card-footer.menu {
         min-width: calc(#{$chinijo-target-size} + 1rem);
+        padding-inline: .5rem;
     }
 
     .card-grid {

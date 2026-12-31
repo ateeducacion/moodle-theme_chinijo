@@ -3,6 +3,16 @@
 // stays on the page. Selectors only use markup shared by Moodle 4.5 and 5.x.
 
 body.path-mod #page-header {
+    .breadcrumb-item {
+        line-height: $chinijo-target-size;
+
+        a {
+            display: inline-block;
+            max-width: 100%;
+            vertical-align: middle;
+        }
+    }
+
     .page-header-image {
         margin-right: .5rem;
     }
@@ -40,6 +50,13 @@ body.path-mod #region-main {
 
     .activity-description {
         font-size: 1.125rem;
+    }
+
+    .activity-information .badge {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
     }
 }
 
@@ -331,6 +348,11 @@ body.path-mod #region-main {
 }
 
 #page-mod-assign-view .submissionstatustable {
+    .comment-link {
+        display: inline-block;
+        min-height: $chinijo-target-size;
+    }
+
     h3 {
         font-family: var(--chinijo-heading-font);
         font-size: 1.5rem;
@@ -550,6 +572,36 @@ body.path-mod #region-main {
 
 // Forum: discussions as large rows, posts as cards with large text, and "Reply" as a button.
 .path-mod-forum {
+    .discussion-list {
+        a,
+        button {
+            min-height: $chinijo-target-size;
+            min-width: $chinijo-target-size;
+        }
+
+        a:not(.btn) {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        [data-type="subscription-toggle"] {
+            min-height: $chinijo-target-size;
+            min-width: $chinijo-target-size;
+
+            // Bootstrap 4 draws the switch on the label, behind the transparent input.
+            &.custom-control-input {
+                z-index: 1;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            &.form-check-input {
+                width: 4.5rem;
+                border-radius: $chinijo-pill;
+            }
+        }
+    }
+
     .discussionname {
         font-family: var(--chinijo-heading-font);
         font-size: 2rem;

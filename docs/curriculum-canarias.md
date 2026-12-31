@@ -104,13 +104,13 @@ school days a year; sessions of 55 minutes (preferred) or 45 minutes.
 
 | Fact or inference | Design decision |
 |---|---|
-| A course holds several learning situations, each a section, and 20–100 activities a year. | "My path" draws the **current section** (the section of the next activity), with its name, its pictogram, a link to it and "2 of 4 done here", plus the whole-course count. A path of every activity of the year would be too long for a 6-year-old. |
+| A course holds several learning situations, each a section, and 20–100 activities a year. | "My path" shows the stops of the next activity's section and a whole-course count. Screen readers also get the section name and its own count. |
 | A learning situation usually has 3–8 activities, sometimes up to about 15. | Up to 7 activities are drawn at once, from two before the next one; "N more" shows what is left out. The path scrolls in its own box on small screens. |
-| Guided, supervised use of platforms in the first cycle. | One clear next step: "Next" with a single large Start link, "Back to the course" on every activity page, and encouragement with a "Keep going" link. |
-| Primary grades are qualitative; no numeric grades. | Progress is shown as activities done ("3 of 8 activities done"), never as a percentage or a mark. |
+| Guided, supervised use of platforms in the first cycle. | “Up next” has one large Start link. Activities offer a way back to the course. “Keep going” becomes the primary link after completion. |
+| Primary grades are qualitative. | Learners see progress as a count of activities done. My courses also exposes Moodle's completion percentage to screen readers. |
 | Learners with NEAE use the same courses, with adaptations. | Help is personal and chosen by the learner (display settings, ready-made combinations, "Listen"); teachers cannot impose it, and nothing records needs or diagnoses. |
 | Accessibility and design for all are required of virtual learning environments. | WCAG 2.2 AA target, automated checks in CI and a manual audit plan (`docs/accessibility.md`). |
 
-Not changed by the theme: the dashboard and "My courses" (5 to 9 course cards per
-learner) are Moodle's own; course images set by teachers help learners recognise
-each area there.
+On the dashboard and in My courses, a teacher's image takes priority. Otherwise
+Chinijo gives the course a colour and a drawing that also appear in its banner.
+The course id selects the drawing, independently of the subject.

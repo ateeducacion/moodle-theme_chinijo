@@ -587,8 +587,9 @@ function chinijo_seed_playground(): void {
         $DB->set_field('course_sections', 'name', $name, ['course' => $course->id, 'section' => $number]);
     }
     foreach (get_fast_modinfo($course)->get_cms() as $cm) {
-        if (isset(CHINIJO_DEMO_COMPLETION[$cm->name])) {
-            $DB->update_record('course_modules', (object) (['id' => $cm->id] + CHINIJO_DEMO_COMPLETION[$cm->name]));
+        $completion = CHINIJO_DEMO_COMPLETION[$cm->name] ?? null;
+        if ($completion !== null) {
+            $DB->update_record('course_modules', (object) (['id' => $cm->id] + $completion));
         }
         if ($cm->modname === 'assign') {
             $config = ['assignment' => $cm->instance, 'plugin' => 'onlinetext', 'subtype' => 'assignsubmission',

@@ -11,14 +11,52 @@ html {
     scroll-padding-bottom: 5rem;
 }
 
+// Floating drawer buttons can cover the start button and quiz text on narrow screens.
+@media (max-width: 61.99rem) {
+    body.path-course-view:not(.editing),
+    body.path-mod:not(.editing) {
+        #page.drawers .drawer-toggles .drawer-toggler {
+            position: static;
+            visibility: visible;
+            transform: none;
+            margin-bottom: .5rem;
+        }
+    }
+}
+
 // Links inside text are underlined, so they are not identified by colour alone (WCAG 1.4.1).
 #region-main p a:not(.btn),
+.footer-section a:not(.btn),
+.forumpost header a:not(.btn),
 .no-overflow a:not(.btn),
 .text_to_html a:not(.btn),
 .activity-description a:not(.btn),
 .generalbox a:not(.btn) {
     text-decoration: underline;
     text-underline-offset: .15em;
+}
+
+// Keep Boost's fixed navbar usable even when the learner increases the root font size.
+body:not(.editing) {
+    .navbar-brand,
+    .navbar .mds-nav-pill,
+    .navbar .popover-region-toggle,
+    .drawer-toggler .btn,
+    .drawertoggle,
+    .btn-footer-popover {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .footer-section a,
+    .forumpost header a,
+    .theme-chinijo-credits a {
+        display: inline-flex;
+        align-items: center;
+        min-height: $chinijo-target-size;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
 }
 
 // Larger, comfortable targets in the main content, forms and dialogues.
@@ -32,6 +70,12 @@ html {
         min-height: $chinijo-target-size;
         padding-left: 1rem;
         padding-right: 1rem;
+
+        &.btn-primary[data-action="save"],
+        &#loginbtn {
+            min-height: 4.5rem;
+            border-radius: $chinijo-pill;
+        }
     }
 }
 
@@ -40,6 +84,7 @@ html {
     .custom-select,
     .form-select {
         min-height: $chinijo-target-size;
+        border-color: $chinijo-boundary;
     }
 }
 

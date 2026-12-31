@@ -27,12 +27,11 @@ the check. Add new entries at the end of each section; do not rewrite history.
 ## Decisions
 
 ### D1. Boost child theme with a minimal override surface
-Inherit everything from Boost; override only `core_renderer::course_header()` and
-`core_renderer::course_content_header()` (both add to the parent's output); use
-output hooks and documented `lib.php` callbacks for the rest. Rejected: copying
-Boost layouts or `full_header`/navbar templates (they changed between 4.5 and 5.3:
-login form moved to core in 5.3, course index header in 5.3, colour mode menu in
-the navbar in 5.3).
+Keep Boost's layouts, navigation templates and activity renderers. Extend
+`course_header()` and `course_content_header()`. Version 0.4.0 also supplies
+the three fallback image and colour methods used by file delivery and course
+summary export, and one block partial for progress. See
+[Architecture](architecture.md) for the call sites and justification.
 
 ### D2. Preferences as core user preferences, validated by core
 Store `theme_chinijo_*` user preferences and declare them in
@@ -123,18 +122,23 @@ Semgrep CE with explicit rulesets (p/php, p/phpcs-security-audit, p/javascript,
 p/owasp-top-ten, p/cwe-top-25, p/secrets); the gate fails on ERROR severity.
 gitleaks CLI instead of the licensed GitHub Action.
 
-### D14. Course page for learners: "Next" and "My path"
-Inside `course_content_header()`, from the completion data that already feeds the
-progress: the next activity to do with one large Start link, and the activities
-of the current section (the section of the next activity) in course order, with
-their pictograms and their state written out. Grounded in the Canarian Primary
-curriculum (`docs/curriculum-canarias.md`): a course per area holds several
-learning situations, each usually a section, with 20 to 100 activities a year
-(inference), so the path is drawn per section and windowed to 7 activities.
-Progress is a count of activities, never a percentage or a mark, because grades
-in Primary are qualitative. Rejected: replacing the course format or overriding
-its templates (they change between 4.5 and 5.3), and a whole-course path of every
-activity (too long for 6-year-olds).
+### D14. One next step and a short path (0.4.0)
+A course keeps the same colour and original illustration wherever Chinijo
+supplies a fallback. The course id modulo five selects both. An uploaded
+overview image takes priority in My courses. No subject is inferred.
+
+`course_content_header()` places “Up next” and “My path” inside one card.
+The learner sees a count, the first available unfinished activity and one
+Start button. Each open stop has one link with its state and an accessible
+name. Section names and counts remain available to screen readers. Locked
+stops have no link. Core confirms completion before the card, path, count
+and rows change together.
+
+A course can cover a whole year of learning situations, often one per section
+([curriculum](curriculum-canarias.md)). Show up to seven stops from the current
+section and let the path scroll on narrow screens. The full activity list,
+dates, restrictions, descriptions and Moodle completion controls stay in place.
+Course editing keeps Boost's layout and controls.
 
 ### D15. Encouragement and sound
 After core confirms a manual completion, a message of encouragement in a
@@ -154,9 +158,9 @@ text-to-speech tools.
 ### D17. Andika as "School letters"
 Andika (SIL International, OFL 1.1, no Reserved Font Name; Fontsource 5.3.0) has
 single-storey a and g, as in the letters children learn to write. Self-hosted,
-latin subset, downloaded only when chosen. Offered as a choice, not as a default.
+Latin subset. Learners can choose it for body text. D21 sets it for headings.
 
-### D18. Moodle's activities for young learners: restyle and add, never remove (0.3.0)
+### D18. Moodle activities for young learners (0.4.0)
 Sources checked on 2026-10-12: Moodle's design system and content guidelines
 (https://moodledev.io/general/designsystem/overview,
 https://moodledev.io/general/contentguidelines/productwriting/contentprinciples,
@@ -170,27 +174,21 @@ https://www.nngroup.com/articles/children-ux-physical-development/), the
 University of Washington's study of children's understanding of interface
 symbols (https://depts.washington.edu/chilllab/research/childrens-understanding-of-symbolism-in-user-interfaces/)
 and W3C's guidance on cognitive accessibility (https://www.w3.org/TR/coga-usable/).
-What they agree on and what Chinijo does with it:
-- One clear main action per screen, large and labelled with a verb; status in
-  words and shape, never colour alone; icons with visible labels. NN/g's figure
-  for children's targets is about 2 cm (roughly 76 CSS px, our own conversion),
-  above Chinijo's general 44 px, so the page's primary action is at least 60 px
-  high and the chalkboard's "Start" button 76 px.
-- Moodle 4.0 introduced the activity cards and the activity header (release
-  notes, activity cards research, MDL-74978). Chinijo keeps them, with the
-  completion information and the course index, and adds a verb to each card;
-  nothing is hidden.
-- Assignments: the three steps (read, do, hand in) come from the learner's own
-  submission status (`local\assign_steps`), so they never contradict Moodle's
-  status table below them.
-- Quizzes and choices: answers become large cards; the label covers the card, so
-  a press anywhere selects it, and the radio button stays visible and above the
-  card.
-- Decorative classroom motifs (chalkboard, coloured bands, notes) stay in headers
-  and frames, never inside the content teachers write.
-Rejected: replacing Moodle's activity templates or renderers (they differ between
-4.5 and 5.3 and would multiply the override surface), and changing the text of
-Moodle's own controls.
+Application in Chinijo 0.4.0
+
+- Provide one prominent action with a verb. General controls have a 44 px
+  target. The main action is at least 72 px high, Start 76 px and Add
+  submission 80 px at the default size.
+- In the course list, the small verb sits above the activity name. The course
+  colour identifies section titles and the circular background for Moodle's
+  monochrome icons. Branded icons and teacher pictograms keep their artwork.
+- Place the link back to the course, progress and optional Listen button above
+  the activity title. Keep Moodle's labels, permissions, forms and tables.
+- Derive the three assignment steps from the learner's own submission status
+  (`local\assign_steps`). Make each quiz answer and choice option a target at
+  least 88 px high. A checked input, thicker border and pale fill identify the
+  chosen answer. The label covers the option and the input remains operable.
+- Use Boost's existing course and module markup across the five branches.
 
 ### D19. No "advanced mode" switch; "More options" on the page instead (0.3.0)
 A global "simple / advanced" switch was considered and rejected. Modes hide state
@@ -204,14 +202,16 @@ only, with nothing remembered. Teachers (users who can manage activities) see
 every control as in Boost. The display settings remain the only personal
 settings, and they never hide content.
 
-### D20. Two colours of main action, one rule (0.3.0)
-The chalkboard's "Start" button is yellow chalk on dark green; every other main
-action is Moodle's blue primary button. The rule is that the yellow button only
-exists on the chalkboard, so "yellow" always means "start the next activity" and
-blue keeps meaning "do this" everywhere in Moodle. Identity is carried by shape,
-size, icon and verb as well as colour; in high contrast both become black with
-white text. Contrast: chalk text on the board 9.7:1, yellow chalk 8.1:1, dark
-text on the yellow button 11.5:1, blue primary 5.4:1 on white.
+### D20. One blue primary action (0.4.0)
+Blue (`#0f5fbf` by default) identifies the main action, links and “Now”.
+When Keep going appears, Start becomes secondary. The configured brand colour
+still takes priority. Green and a tick accompany a written completion state.
+Each course has its own colour, reserved for recognition and navigation.
+
+White on the default blue gives 6.16:1 contrast. Green on the pale completion
+background gives 4.71:1. White on the five course colours ranges from 5.42:1
+to 6.59:1. High contrast removes decorative drawings, uses solid boundaries
+and shows the primary action in white on black.
 
 ### D21. Andika for headings by default (0.3.0)
 Headings use Andika by default (D17 kept it as a choice for all the text): its

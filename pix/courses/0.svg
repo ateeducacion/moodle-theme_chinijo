@@ -4,9 +4,9 @@
   <circle fill="#ffda59" cx="255" cy="47" r="26"/>
   <path fill="#b68de7" d="M43 149 155 43q12-11 24 0l99 106Z"/>
   <path fill="#fff3ef" d="m125 71 30-28q12-11 24 0l26 28-17 12-20-15-17 18-12-14Z"/>
-  <path fill="#532487" d="M173 150 259 83q11-8 22 0l59 46v22Z"/>
-  <path fill="#50d6ce" d="M0 139q38-12 82 0t88 0 88 0 82 0v31H0Z"/>
-  <path fill="#168ba5" d="M0 155q38 12 82 0t88 0 88 0 82 0v15H0Z"/>
+  <path fill="#532487" d="M173 150 251 85q10-9 20 0l57 70Z"/>
+  <path fill="#50d6ce" d="M0 170Q47 125 94 138t88 0 84 1q48 10 74 31Z"/>
+  <path fill="#168ba5" d="M24 170q34-18 83-12t92-4q36-8 70 3l44 13Z"/>
   <path fill="#fff" d="M43 122h79l-14 17H57Zm34-6H48l29-44Z"/>
   <path fill="#ffb05f" d="M83 116V59l34 57Z"/>
   <path fill="#ffe064" d="M83 53V39l24 7Z"/>

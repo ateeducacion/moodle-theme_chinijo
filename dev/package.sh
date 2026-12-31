@@ -21,7 +21,7 @@ mkdir -p "$STAGE/chinijo"
 
 # Runtime files: files known to Git (tracked, or new and not ignored) except the excluded paths below.
 git ls-files --cached --others --exclude-standard \
-    | grep -vE '^(\.github/|dev/|docs/|tests/|blueprints/|build/|\.env|\.editorconfig|\.gitignore|\.gitattributes|docker-compose\.yml|Makefile|AGENTS\.md|CONTRIBUTING\.md|SECURITY\.md|1st-prompt\.md|blueprint\.json|.*\.feature$)' \
+    | grep -vE '^(\.github/|dev/|docs/|tests/|blueprints/|build/|\.env|\.editorconfig|\.gitignore|\.gitattributes|\.gitleaks\.toml|docker-compose\.yml|Makefile|AGENTS\.md|CONTRIBUTING\.md|SECURITY\.md|1st-prompt\.md|blueprint\.json|.*\.feature$)' \
     | while IFS= read -r file; do
         [ -f "$file" ] || continue
         mkdir -p "$STAGE/chinijo/$(dirname "$file")"
@@ -46,9 +46,9 @@ if echo "$listing" | grep -vq '^chinijo/'; then
     echo "Files outside chinijo/" >&2
     exit 1
 fi
-if echo "$listing" | grep -Eq '(^|/)(\.env|docker-compose|Makefile|node_modules|coverage|\.git/)|PPT-EDICI|\.feature$|/tests/|/dev/'; then
+if echo "$listing" | grep -Eq '(^|/)(\.env|\.gitleaks\.toml|docker-compose|Makefile|node_modules|coverage|\.git/)|PPT-EDICI|\.feature$|/tests/|/dev/'; then
     echo "Development or confidential files found in the package:" >&2
-    echo "$listing" | grep -E '(^|/)(\.env|docker-compose|Makefile|node_modules|coverage|\.git/)|PPT-EDICI|\.feature$|/tests/|/dev/' >&2
+    echo "$listing" | grep -E '(^|/)(\.env|\.gitleaks\.toml|docker-compose|Makefile|node_modules|coverage|\.git/)|PPT-EDICI|\.feature$|/tests/|/dev/' >&2
     exit 1
 fi
 grep -q "component = 'theme_chinijo'" "$STAGE/chinijo/version.php" || { echo "Wrong component" >&2; exit 1; }

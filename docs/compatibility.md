@@ -16,16 +16,12 @@
   use 8.3). Moodle 5.3 requires PHP ≥ 8.3 and supports 8.4.
 - Databases (from `admin/environment.xml` of each branch): Moodle 5.3 needs
   PostgreSQL ≥ 17 and MariaDB ≥ 11.4, so CI uses PostgreSQL 17 and MariaDB 11.8
-  for every branch. The local Docker stacks (`make up` and the test runner) use
-  PostgreSQL 18 since Dependabot's update; its images keep the data in a
-  versioned directory, so the volume is mounted at `/var/lib/postgresql`. A
-  volume created by PostgreSQL 17 cannot be opened by 18: delete the site's
-  volumes (`make reset MOODLE_VERSION=… CONFIRM=yes`, then `make up` and
-  `make seed`), or the runner's `chinijo-ci-<version>_dbdata` volume, which the
-  runner then reinstalls.
-- Static checks and PHPUnit have run locally on all five branches; Behat and
-  axe-core on 4.5 and 5.3. The local development site (`make up`) has been run on
-  4.5 and 5.3 (see the verification table in the README).
+  for the LTS jobs. The local Docker stacks (`make up` and the test runner) use
+  PostgreSQL 19.0 with a versioned data directory under `/var/lib/postgresql`.
+  Preserve existing databases when changing major versions. Use separate
+  volumes for disposable tests.
+- The [verification table](../README.md#verification) records the local runs
+  for the current version. The GitHub Actions matrix also covers 5.0–5.2.
 
 ## Install location (Moodle 5.1 `public/` layout)
 
@@ -55,7 +51,7 @@ contents everywhere; only its install path changes:
 | Removed Boost templates | — | — | `flat_navigation`, `nav-drawer` removed in 5.2 | Chinijo never used them. |
 | Behat accessibility step | axe-core 4.10 (WCAG 2.0/2.1/2.2 A/AA) | — | axe-core 4.13 | Same step used on both LTS. |
 | Favicon | theme's own `pix/favicon.ico` only (no inheritance) | same | same | Chinijo ships Boost's favicon (GPL); sites can set their own under Appearance › Logos. |
-| Previous and next activity | `.activity-navigation` links (`#prev-activity-link`, `#next-activity-link`) below the activity | — (not checked on 5.0–5.2) | sticky course footer `.course-linear-navigation` with `a.course-linear-navigation-link` and the manual completion button | Both are styled as large buttons; whichever the branch prints. |
+| Previous and next activity | `.activity-navigation` links (`#prev-activity-link`, `#next-activity-link`) below the activity | same activity navigation template as 4.5 | sticky course footer `.course-linear-navigation` with `a.course-linear-navigation-link` and the manual completion button | Both are styled as large buttons; whichever the branch prints. |
 | Section cards on the course page | `.section-item` has a border and padding | — | `.section-item` without side borders; the section name link sets its own size | Chinijo sets the border, padding and name size of `.section-item` and `.sectionname a` itself. |
 | Book chapter navigation | icon links `.btn-previous`/`.btn-next` with `aria-label`, in `div.row` | — | same links, in `div.d-flex`; Boost sizes them 48 × 48 px | Chinijo sizes them to their content and shows the `aria-label` as visible text. |
 | Quiz question layout | `.que` is a flex row (column below md), `.info` 7em wide | — | same | `.que` becomes a column at every width and `.info` a line above the question. |
@@ -101,10 +97,16 @@ This is the path used by My overview. The generated file endpoints in
 with a 60-minute cache. Groups use their own id and a decorative picture with
 no course name, subject or state. The same picture can recur every five ids.
 
-The renderer belongs to the request. A course or category theme alone cannot
-change a dashboard or AJAX export rendered by another theme. Use Chinijo as
-the site theme for consistent fallback images across those contexts. An uploaded
-course image takes priority on the card. The banner always uses the id.
+On the 4.5.15 and 5.3 development sites, we selected Boost for the site
+and Chinijo first for the course and then for its category. In both tests
+the course page and the authenticated course and group SVG endpoints used
+Chinijo. The responses were `image/svg+xml` with `max-age=3600`. The group
+sample retained the central book motif in a circular crop.
+
+The My courses request and its AJAX exporter still used Boost's patterns.
+To match the generated card and banner, select Chinijo as the site theme.
+A teacher's uploaded image always wins on the card. The banner uses the id
+even when the course has its own image.
 
 ## Course navigation and cards (0.4.0)
 
@@ -124,3 +126,19 @@ All branches supply `data-id` on cmitem, `isbranded` on branded icon containers
 and `nofilter` on images that must keep their colours. Completed automatic
 dropdowns use btn-success in 4.5 and btn-subtle-success in 5.x. The extra
 section-content-inner surface appears in 5.3.
+
+On 4.5–5.2, `core/moremenu` measures navbar overflow on load and resize.
+Closing the display dialogue requests a new measurement after the font or
+spacing changes. The 5.3 React navbar handles its own measurements. Activity
+rows use the available course width, including any open drawer, to decide
+when the completion controls need a separate line.
+
+On narrow screens the two Boost drawer buttons sit before the heading,
+in their original DOM order. This keeps them clear of Start and quiz text.
+The forum subscription switch uses a transparent input over a label on 4.5
+and a visible input on 5.x. Both retain their Moodle events and labels.
+
+Book's next chapter link uses `navnext` on 5.0 and `navnexttitle` with
+the chapter name on 4.5 and 5.1–5.3. Both strings exist on 5.0. The theme
+displays the actual `aria-label` in each version. Behat checks the exact
+localised name, the dimensions of that link and the chapter it opens.

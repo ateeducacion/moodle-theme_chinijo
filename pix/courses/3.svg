@@ -2,8 +2,8 @@
   <!-- Copyright 2026 ATE, Gobierno de Canarias. SPDX-License-Identifier: GPL-3.0-or-later -->
   <path fill="#00707e" d="M0 0h340v170H0z"/>
   <circle fill="#ffdc61" cx="239" cy="68" r="34"/>
-  <path fill="#61c4b8" d="M0 145Q85 85 169 118t171-30v82H0Z"/>
-  <path fill="#004e5a" d="M0 167q95-60 201-30t139 4v29H0Z"/>
+  <path fill="#61c4b8" d="M0 170Q72 71 169 118c66 32 91-25 136 16q17 15 35 36Z"/>
+  <path fill="#004e5a" d="M12 170q83-63 189-33t125 33Z"/>
   <path fill="#f3a570" d="M103 145q26-49 14-94l14-2q14 55-4 96Z"/>
   <path stroke="#a75230" stroke-width="5" d="m119 78 17-4m-18 25 19-4m-25 26 22-4"/>
   <path fill="#a2e574" d="M124 55Q73 8 38 62q45-15 86-7Q97 0 69 18q33 13 55 37Q140 1 179 18q-32 10-55 37 60-43 81 10-34-18-81-10Z"/>

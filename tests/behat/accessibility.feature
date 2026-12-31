@@ -46,6 +46,22 @@ Feature: Automated accessibility checks of the pages Chinijo changes
     And the page should meet accessibility standards
     And the "region-main" "region" should meet accessibility standards with "best-practice" extra tests
 
+  Scenario: My courses shows the learner's greeting, accessible progress and the completed state
+    Given the following config values are set as admin:
+      | enablemycourses | 1 |
+    And I am on the "My courses" page logged in as "student1"
+    Then I should see "Hello, Student!" in the "#page-header" "css_element"
+    And I should see "Course 1" in the ".course-card .coursename" "css_element"
+    And ".course-card .theme-chinijo-overview[data-progress='0'] .theme-chinijo-visually-hidden" "css_element" should exist
+    And ".theme-chinijo-overview__done" "css_element" should not be visible
+    And the page should meet accessibility standards
+    When I am on "Course 1" course homepage
+    And I toggle the manual completion state of "Read the story"
+    And I should see "Well done, Student!"
+    And I am on the "My courses" page
+    Then I should see "All done" in the ".theme-chinijo-overview[data-progress='100']" "css_element"
+    And the page should meet accessibility standards
+
   Scenario: Encouragement after marking an activity as done
     Given the following "activities" exist:
       | activity | course | name       | section | completion |

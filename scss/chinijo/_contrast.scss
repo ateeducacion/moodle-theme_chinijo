@@ -1,18 +1,108 @@
+// Boost's dark surfaces need a lighter version of the course colour for text.
+html[data-bs-theme="dark"] {
+    body.path-course-view:not(.editing) .course-content .course-section-header {
+        border-color: var(--chinijo-course-soft);
+
+        .sectionname,
+        .sectionname a {
+            color: var(--chinijo-course-soft);
+        }
+    }
+
+    .theme-chinijo-path:has(.theme-chinijo-next__start),
+    .btn-primary,
+    .theme-chinijo-path__stop[data-state="current"] .theme-chinijo-path__marker,
+    #page-mod-book-view #region-main .btn-next,
+    #page-mod-url-view .urlworkaround a,
+    #page-mod-resource-view .resourceworkaround a,
+    .theme-chinijo-activity-bar .theme-chinijo-activity-bar__back {
+        border-color: var(--bs-link-color);
+    }
+
+    #region-main .block_myoverview .form-control,
+    .block_myoverview .dropdown-toggle,
+    .course-linear-navigation a.course-linear-navigation-link,
+    .course-linear-navigation-completion .btn {
+        border-color: $chinijo-boundary-light;
+    }
+
+    // mod_assign sets black text without a corresponding background on this cell.
+    #page-mod-assign-view .submissionstatustable .submissionnotgraded {
+        color: var(--bs-body-color);
+    }
+
+    .theme-chinijo-next__eyebrow {
+        color: var(--bs-link-color);
+    }
+
+    .theme-chinijo-overview[data-progress="100"],
+    .theme-chinijo-progress__done,
+    [data-status="submitted"] > .theme-chinijo-steps__status {
+        color: $chinijo-done-bg;
+    }
+
+    .theme-chinijo-steps__step:not([data-state="todo"]) .theme-chinijo-steps__state {
+        color: $chinijo-muted;
+    }
+}
+
 // High contrast mode: black text on white, underlined links, solid black boundaries and inverted
 // primary actions, so that meaning never depends on colour alone. It deliberately overrides component
 // colours, hence !important. Boost's colour modes are pinned to light while it is on (see hook_callbacks).
 /* stylelint-disable declaration-no-important */
+@mixin chinijo-plain-courses {
+    body.path-course-view:not(.editing) #page-header {
+        background-image: none !important;
+        border: 2px solid currentColor;
+        min-height: 0;
+        padding: 1.25rem;
+    }
+
+    .block_myoverview .course-card .card-img-top {
+        background-image: none !important;
+        height: 0;
+    }
+
+    .activityiconcontainer:not(.isbranded) > .activityicon:not(.nofilter) {
+        filter: none !important;
+    }
+
+    .theme-chinijo-next__star path,
+    .theme-chinijo-cheer__star path {
+        fill: none;
+        stroke: currentColor;
+    }
+}
+
 html[data-chinijo-contrast="high"] {
+    @include chinijo-plain-courses;
+
+    // Omit decorative copies. Teachers' original content and its text alternatives remain in the list.
+    .theme-chinijo-next__picture,
+    .theme-chinijo-path__pictogram,
+    .theme-chinijo-pictogram-wrapper {
+        display: none;
+    }
+
+    .theme-chinijo-path__stop:not([data-state="done"]) .theme-chinijo-path__number {
+        display: block;
+    }
+
     body {
         background-color: $chinijo-hc-background !important;
         color: $chinijo-hc-text !important;
     }
 
-    body *:not(input) {
+    body :where(*:not(input)) {
         color: $chinijo-hc-text !important;
         background-color: transparent !important;
         border-color: $chinijo-hc-text !important;
         text-shadow: none !important;
+        box-shadow: none !important;
+    }
+
+    input {
+        accent-color: $chinijo-hc-text;
     }
 
     // Surfaces that sit on top of other content stay opaque.
@@ -34,8 +124,7 @@ html[data-chinijo-contrast="high"] {
     .theme-chinijo-toolbar,
     .theme-chinijo-prefs__label,
     .theme-chinijo-prefs__preset,
-    .theme-chinijo-next,
-    .theme-chinijo-path__track,
+    .theme-chinijo-path,
     .theme-chinijo-path__marker,
     .theme-chinijo-cheer__card,
     .theme-chinijo-steps__number {
@@ -54,33 +143,19 @@ html[data-chinijo-contrast="high"] {
     .card,
     .dropdown-menu,
     .modal-content,
-    .theme-chinijo-path__track,
+    .theme-chinijo-row-state,
+    body.path-course-view:not(.editing) .activity-item,
     .activityiconcontainer {
         border: 2px solid $chinijo-hc-text !important;
     }
 
-    .theme-chinijo-next,
+    .theme-chinijo-path,
     .theme-chinijo-cheer__card {
         border: 3px solid $chinijo-hc-text !important;
     }
 
-    // The line between the stops of the path keeps its solid (done) or dotted (to do) style.
-    .theme-chinijo-path__list > li + li::before {
-        border-top-color: $chinijo-hc-text !important;
-    }
-
-    a,
-    a * {
-        color: $chinijo-hc-link !important;
-    }
-
     a {
         text-decoration: underline !important;
-
-        &:visited,
-        &:visited * {
-            color: $chinijo-hc-visited !important;
-        }
     }
 
     .btn {
@@ -88,21 +163,12 @@ html[data-chinijo-contrast="high"] {
         text-decoration: none !important;
     }
 
-    .btn,
-    .btn *,
-    a.btn,
-    a.btn * {
-        color: $chinijo-hc-text !important;
-    }
-
-    // Primary actions and selected items are inverted: white on black. Links styled as buttons are
-    // listed too, so that the inversion wins over the "a.btn" rule above.
+    // Primary actions and selected items are inverted.
     .btn-primary,
-    .btn-success,
     .btn-danger,
-    a.btn-primary,
-    a.btn-success,
-    a.btn-danger,
+    .btn-next,
+    .urlworkaround a,
+    .resourceworkaround a,
     .bg-primary,
     .badge-primary,
     .text-bg-primary,
@@ -113,8 +179,9 @@ html[data-chinijo-contrast="high"] {
     .nav-pills .nav-link.active,
     .tooltip-inner,
     .theme-chinijo-prefs__radio:checked + .theme-chinijo-prefs__label,
-    .theme-chinijo-path__badge,
-    [data-state="current"] > .theme-chinijo-path__state,
+    .theme-chinijo-row-state[data-state="current"],
+    [data-state="current"] .theme-chinijo-path__marker,
+    [data-state="done"] .theme-chinijo-path__marker,
     [data-state="current"] > .theme-chinijo-steps__number,
     [data-state="done"] > .theme-chinijo-steps__number {
         background-color: $chinijo-hc-text !important;
@@ -124,6 +191,15 @@ html[data-chinijo-contrast="high"] {
         &:visited,
         &:visited * {
             color: $chinijo-hc-background !important;
+        }
+    }
+
+    body:has(.theme-chinijo-cheer__next) .theme-chinijo-next__start {
+        background-color: $chinijo-hc-background !important;
+
+        &,
+        & * {
+            color: $chinijo-hc-text !important;
         }
     }
 
@@ -165,13 +241,6 @@ html[data-chinijo-contrast="high"] {
         opacity: 1 !important;
     }
 
-    // Activity icons are dark when they are not tinted white on a coloured background.
-    .activityiconcontainer img,
-    .activityicon,
-    .icon.activityicon {
-        filter: none !important;
-    }
-
     .theme-chinijo-progress__bar {
         border: 2px solid $chinijo-hc-text !important;
         background-color: $chinijo-hc-background !important;
@@ -199,12 +268,18 @@ html[data-chinijo-contrast="high"] {
 
 // Windows high contrast and other forced colour modes: keep boundaries that rely on backgrounds.
 @media (forced-colors: active) {
+    @include chinijo-plain-courses;
+
     .btn,
+    .activityiconcontainer,
+    .block_myoverview .course-card,
+    body.path-course-view:not(.editing) .activity-item,
     .theme-chinijo-prefs__label,
     .theme-chinijo-prefs__preset,
     .theme-chinijo-progress__bar,
     .theme-chinijo-prefs-trigger__glyph,
-    .theme-chinijo-next,
+    .theme-chinijo-path,
+    .theme-chinijo-row-state,
     .theme-chinijo-path__marker,
     .theme-chinijo-cheer__card,
     .theme-chinijo-steps__step,

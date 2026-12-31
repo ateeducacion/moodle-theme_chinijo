@@ -43,7 +43,7 @@ Feature: Moodle activities drawn for young learners
     And I should see "Do your work" in the "[data-region='theme_chinijo-steps']" "css_element"
     And I should see "Hand it in" in the "[data-region='theme_chinijo-steps']" "css_element"
     And I should see "You have not handed it in yet."
-    And the "Add submission" "button" should be at least "56" pixels wide and high
+    And the "Add submission" "button" should be at least "80" pixels wide and high
     And I press "Add submission"
     And I set the field "Online text" to "My mum, my dad and me."
     And I press "Save changes"
@@ -67,7 +67,7 @@ Feature: Moodle activities drawn for young learners
     And I am on the "Animals quiz" "quiz activity" page logged in as "student1"
     When I press "Attempt quiz"
     Then I should see "The cat says miau."
-    And the ".que .answer .r0" "css_element" should be at least "56" pixels wide and high
+    And the ".que .answer .r0" "css_element" should be at least "88" pixels wide and high
     And I click on ".que .answer .r0" "css_element"
     And the field "True" matches value "1"
     And I click on ".que .answer .r1" "css_element"
@@ -78,7 +78,7 @@ Feature: Moodle activities drawn for young learners
       | activity | course | name                  | intro                          | option   |
       | choice   | C1     | Your favourite animal | Which animal do you like best? | Cat, Dog |
     And I am on the "Your favourite animal" "choice activity" page logged in as "student1"
-    And the "#page-mod-choice-view .choices .option" "css_element" should be at least "56" pixels wide and high
+    And the "#page-mod-choice-view .choices .option" "css_element" should be at least "88" pixels wide and high
     When I click on "Dog" "text" in the ".choices" "css_element"
     And I press "Save my choice"
     Then I should see "Your choice has been saved"
@@ -108,6 +108,21 @@ Feature: Moodle activities drawn for young learners
       | Animals at home | The cat | The cat likes to sleep.           | 2       |
     When I am on the "Animals at home" "book activity" page logged in as "student1"
     Then I should see "The dog likes to run in the park."
-    And the "Next: The cat" "link" should be at least "56" pixels wide and high
-    And I click on "Next: The cat" "link"
+    And the next book chapter link should use Moodle's label for "The cat"
+    And the "#mod_book-chaptersnavigation a.btn-next" "css_element" should be at least "72" pixels wide and high
+    And I click on "#mod_book-chaptersnavigation a.btn-next" "css_element"
     And I should see "The cat likes to sleep."
+
+  Scenario: Moodle's link and file pages keep their own targets and a large action
+    Given the following "activities" exist:
+      | activity | course | name           | display | externalurl       |
+      | url      | C1     | Class readings | 3       | http://localhost/ |
+    And the following "activities" exist:
+      | activity | course | name      | display | defaultfilename |
+      | resource | C1     | Our story | 3       | story.txt       |
+    When I am on the "Class readings" "url activity" page logged in as "student1"
+    Then the ".urlworkaround a" "css_element" should be at least "72" pixels wide and high
+    And I should see "Class readings" in the ".urlworkaround" "css_element"
+    And I am on the "Our story" "resource activity" page
+    And the ".resourceworkaround a" "css_element" should be at least "72" pixels wide and high
+    And I should see "story.txt" in the ".resourceworkaround" "css_element"

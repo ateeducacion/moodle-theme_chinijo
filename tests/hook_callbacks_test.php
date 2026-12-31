@@ -18,6 +18,7 @@ namespace theme_chinijo;
 
 use core\hook\output\after_standard_main_region_html_generation;
 use core\hook\output\before_html_attributes;
+use core\hook\output\before_http_headers;
 use core\hook\output\before_standard_top_of_body_html_generation;
 use theme_chinijo\local\pictograms;
 use theme_chinijo\local\preferences;
@@ -60,7 +61,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         } else {
             $page->set_context(\context_system::instance());
         }
-        $page->set_url(new \moodle_url('/course/view.php', ['id' => SITEID]));
+        $page->set_url(new \moodle_url('/course/view.php', ['id' => $course->id ?? SITEID]));
         $page->set_pagelayout($layout);
         $page->set_pagetype($pagetype);
         $page->force_theme($themename);
@@ -83,9 +84,46 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->assertSame('legible', $attributes['data-chinijo-font']);
         $this->assertSame('default', $attributes['data-chinijo-contrast']);
         $this->assertArrayNotHasKey('data-bs-theme', $attributes);
+        $this->assertArrayNotHasKey('data-chinijo-course', $attributes);
 
         // The whole html element, as the layouts print it.
         $this->assertStringContainsString('data-chinijo-fontsize="xxlarge"', $page->get_renderer('core')->htmlattributes());
+    }
+
+    /**
+     * The banner and the activities share the same identity, only when Chinijo is active.
+     */
+    public function test_course_identity(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        foreach (['course', 'incourse'] as $layout) {
+            $page = $this->create_page('chinijo', $layout, 'course-view-topics', $course);
+            $this->assertStringContainsString(
+                'data-chinijo-course="' . ($course->id % 5) . '"',
+                $page->get_renderer('core')->htmlattributes()
+            );
+        }
+        $page = $this->create_page('boost', 'course', 'course-view-topics', $course);
+        $this->assertStringNotContainsString('data-chinijo-course', $page->get_renderer('core')->htmlattributes());
+    }
+
+    /**
+     * Only the learner's Chinijo menu moves Participants into More.
+     */
+    public function test_course_menu(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        foreach (['student', 'editingteacher'] as $role) {
+            $user = $generator->create_user();
+            $generator->enrol_user($user->id, $course->id, $role);
+            $this->setUser($user);
+            $PAGE = $this->create_page('chinijo', 'course', 'course-view-topics', $course);
+            $hook = new before_http_headers($PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL));
+            hook_callbacks::before_http_headers($hook);
+            $this->assertSame($role === 'student', $PAGE->secondarynav->get('participants')->forceintomoremenu);
+        }
     }
 
     /**

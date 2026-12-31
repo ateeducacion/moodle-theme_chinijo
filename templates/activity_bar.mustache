@@ -42,16 +42,14 @@
     </a>
     {{#progress}}
         <div class="theme-chinijo-activity-bar__progress" data-region="theme_chinijo-progress" data-courseid="{{courseid}}" data-cmids="{{cmidsjson}}" data-completed="{{completed}}" data-total="{{total}}" data-firstname="{{firstname}}">
-            <span class="theme-chinijo-activity-bar__summary" id="theme-chinijo-progress-label-{{courseid}}" data-region="theme_chinijo-progress-label">
-                {{#coursecomplete}}
-                    <span class="theme-chinijo-progress__done">{{#str}}progress_coursecomplete, theme_chinijo{{/str}}</span>
-                {{/coursecomplete}}
-                {{^coursecomplete}}
-                    {{#str}}path_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}
-                {{/coursecomplete}}
-            </span>
+            {{#coursecomplete}}
+                <span class="theme-chinijo-progress__done"><span aria-hidden="true">✓</span> {{#str}}progress_coursecomplete, theme_chinijo{{/str}}</span>
+            {{/coursecomplete}}
             {{#total}}
-                <progress class="theme-chinijo-progress__bar theme-chinijo-visually-hidden" max="{{total}}" value="{{#coursecomplete}}{{total}}{{/coursecomplete}}{{^coursecomplete}}{{completed}}{{/coursecomplete}}" aria-labelledby="theme-chinijo-progress-label-{{courseid}}" data-region="theme_chinijo-progress-bar"></progress>
+                <span class="theme-chinijo-activity-bar__summary" id="theme-chinijo-progress-label-{{courseid}}" data-region="theme_chinijo-progress-label">
+                    {{#str}}path_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}
+                </span>
+                <progress class="theme-chinijo-progress__bar theme-chinijo-visually-hidden" max="{{total}}" value="{{completed}}" aria-labelledby="theme-chinijo-progress-label-{{courseid}}" data-region="theme_chinijo-progress-bar"></progress>
             {{/total}}
         </div>
     {{/progress}}

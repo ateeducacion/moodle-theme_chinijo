@@ -53,11 +53,12 @@
         {{/alldone}}
     </div>
     <div class="theme-chinijo-next__text">
-        <h2 class="theme-chinijo-next__eyebrow">{{#str}}path_next, theme_chinijo{{/str}}</h2>
         {{#alldone}}
+            <h2 class="theme-chinijo-next__eyebrow theme-chinijo-progress__done"><span aria-hidden="true">✓</span> {{#str}}overviewdone, theme_chinijo{{/str}}</h2>
             <p class="theme-chinijo-next__name">{{#str}}path_alldone, theme_chinijo{{/str}}</p>
         {{/alldone}}
         {{^alldone}}
+            <h2 class="theme-chinijo-next__eyebrow">{{#str}}path_next, theme_chinijo{{/str}}</h2>
             <p class="theme-chinijo-next__name">{{name}}</p>
             <p class="theme-chinijo-next__type">{{#verb}}{{verb}}{{/verb}}{{^verb}}{{modname}}{{/verb}}</p>
         {{/alldone}}

@@ -30,6 +30,7 @@ $chinijo-ink: #1d2125 !default;
 $chinijo-boundary: #6a737b !default;
 $chinijo-boundary-light: #c4ced8 !default;
 $chinijo-muted: #4a5560 !default;
+$body-secondary-color: $chinijo-muted !default;
 $chinijo-track: #e9ecef !default;
 $chinijo-progress: #1f7a3e !default;
 $chinijo-done-bg: #e4f4e9 !default;
@@ -47,5 +48,3 @@ $chinijo-note-edge: #9a7b1c !default;
 // High contrast palette.
 $chinijo-hc-text: #000 !default;
 $chinijo-hc-background: #fff !default;
-$chinijo-hc-link: #00009c !default;
-$chinijo-hc-visited: #4b0082 !default;

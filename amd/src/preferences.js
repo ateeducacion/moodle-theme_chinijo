@@ -224,6 +224,10 @@ const openDialogue = async(trigger) => {
     // Closing the dialogue without saving brings back the saved settings.
     modal.getRoot().on(ModalEvents.hidden, () => {
         applyValues(saved);
+        // The legacy Boost menu measures overflow only on load and resize, even when the text grows.
+        if (document.querySelector('.primary-navigation .moremenu')) {
+            window.dispatchEvent(new Event('resize'));
+        }
     });
 
     modal.show();

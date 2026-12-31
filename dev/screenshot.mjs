@@ -64,13 +64,17 @@ await page.waitForLoadState('networkidle');
 await page.screenshot({path: `${out}/chinijo-activity.png`});
 
 // A quiz question, with one answer chosen.
+await page.setViewportSize({width: 1280, height: 980});
 await openCourse();
 await Promise.all([page.waitForNavigation(), page.locator('[data-activityname="Animals quiz"] a.aalink').first().click()]);
 await Promise.all([page.waitForNavigation(), page.locator('.quizstartbuttondiv button').click()]);
-await page.locator('.que .answer > div').first().click();
 await page.waitForLoadState('networkidle');
+await page.locator('.que .answer > div').first().click();
+await page.locator('.que .answer input:checked').first().focus();
+await page.keyboard.press('Escape');
 await page.screenshot({path: `${out}/chinijo-quiz.png`});
 
+await page.setViewportSize({width: 1280, height: 900});
 await openCourse();
 
 await page.click('[data-action="theme_chinijo-open-preferences"]');

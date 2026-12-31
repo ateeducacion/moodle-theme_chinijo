@@ -37,7 +37,6 @@ const SELECTORS = {
     PROGRESS: '[data-region="theme_chinijo-progress"]',
     LABEL: '[data-region="theme_chinijo-progress-label"]',
     BAR: '[data-region="theme_chinijo-progress-bar"]',
-    COURSE_DONE: '.theme-chinijo-progress__done',
     NEXT: '[data-region="theme_chinijo-next"]',
     TRACK: '.theme-chinijo-path__track',
     CHEER_CARD: '[data-region="theme_chinijo-cheer-card"]',
@@ -155,8 +154,8 @@ export const updateProgress = async(cmid, completed) => {
         result = {done, total, next: result?.next || null};
 
         const label = region.querySelector(SELECTORS.LABEL);
-        // Course completion is decided by Moodle's own criteria, not by this page.
-        if (label && !label.querySelector(SELECTORS.COURSE_DONE)) {
+        // The activity count is independent of Moodle's course completion criteria.
+        if (label) {
             label.textContent = await getString('path_summary', 'theme_chinijo', {completed: done, total});
         }
         const bar = region.querySelector(SELECTORS.BAR);

@@ -44,37 +44,45 @@ Based on W3C **WCAG-EM 1.0**:
   Tab and Enter only, and fails if any control cannot be reached (focus trap);
   `preferences.feature` opens the dialogue with Space and checks that focus
   returns to the control after Save and after Escape.
-- Reflow and targets: `responsive.feature` loads the course page and the dialogue
-  at 425×750, 768×1024 and 1024×768 with the largest text and line spacing, checks
-  that the page does not scroll horizontally and that the control, the options and
-  the Save button are at least 44×44 CSS pixels.
+- `responsive.feature` checks the course page and dialogue at 320×800, 390×844,
+  425×750, 768×1024 and 1024×768 with the largest text and line spacing. It
+  checks for horizontal scroll and measures the settings control and options
+  (44 px), Save (72 px) and Start (76 px). At 320 px it also checks assignment
+  requirements with maximum spacing and the 80 px Add submission button.
 - Contrast of the theme's own colours (computed, see below).
 
 ## Theme colours and contrast (WCAG 1.4.3, 1.4.11)
 
-Ratios computed with the WCAG 2.x relative luminance formula (2026-10-08).
+Ratios computed with the WCAG 2.x relative luminance formula (2026-12-31).
+Changing the brand colour or the initial SCSS requires a fresh contrast check.
 
 | Pair | Ratio | Use |
 |---|---|---|
-| `#1d2125` on `#ffffff` | 16.2:1 | Text, focus outline |
-| `#0f6cbf` (Boost primary) on `#ffffff` | 5.36:1 | Links, primary buttons (white text on it: 5.36:1) |
-| `#357a32` progress fill vs `#e9ecef` track | 4.45:1 | Progress bar (non-text, needs 3:1); fill on white 5.27:1 |
-| `#6a737b` boundaries on `#ffffff` | 4.83:1 (4.58:1 on Boost's `#f8f9fa`) | Borders of cards, radio options, progress |
-| High contrast: `#000` on `#fff` | 21:1 | Text |
-| High contrast: `#00009c` links on `#fff` | 14.19:1 | Links (also underlined) |
-| High contrast: `#4b0082` visited on `#fff` | 12.95:1 | Visited links |
+| `#1d2125` on white | 16.20:1 | Text and focus outline |
+| `#4a5560` on white | 7.61:1 | Secondary text |
+| White on `#0f5fbf` | 6.16:1 | Main actions and Now |
+| `#0f5fbf` on `#e3eefb` | 5.25:1 | Current step and selected answer border |
+| `#1f7a3e` on `#e4f4e9` | 4.71:1 | Completion labels |
+| White on `#1f7a3e` | 5.37:1 | Completed marker |
+| `#6a737b` on white | 4.83:1 | Control boundaries |
+| White on purple, pink, orange, teal and ochre | 6.59:1, 6.46:1, 5.42:1, 5.80:1, 6.45:1 | Course banner and monochrome icons |
+| Black on white, or the reverse | 21:1 | High contrast including underlined links |
+
+The lighter `#c4ced8` outlines group content. Interactive boundaries use
+`#6a737b` or the action colour. The card picture and banner are decorative.
+The full course name remains available in high contrast and forced colours.
 
 ## Checklist for theme-controlled UI (WCAG 2.2 A/AA)
 
 | Criterion | How Chinijo addresses it | Evidence |
 |---|---|---|
 | 1.1.1 Non-text content | Pictograms need a text alternative (form validation); decorative copies in the course index use `alt=""`; the "Aa" glyph is `aria-hidden`. | PHPUnit, Behat |
-| 1.3.1 Info and relationships | Radio groups in `<fieldset>` with `<legend>`; the ready-made combinations in a labelled group; tables with caption and `scope`; landmarks (`aside` with labels); "My path" is an ordered list whose current item has `aria-current="step"` and whose state is written out ("Done", "Now", "To do", "Not yet"); native `<progress>` labelled by its text. | Behat axe |
+| 1.3.1 Info and relationships | Radio groups in `<fieldset>` with `<legend>`; the ready-made combinations in a labelled group; tables with caption and `scope`; landmarks (`aside` with labels); "My path" is an ordered list whose current item has `aria-current="step"` and whose state is written out ("Done", "Now", "To do", "Not yet"); activity progress is labelled by its count. The overview exposes a localised percentage and hides the duplicate bar from assistive technology. | Behat axe |
 | 1.3.2 Meaningful sequence / 2.4.3 Focus order | Nothing is reordered with CSS positioning; pictograms are inserted before names in DOM order. | Keyboard scenario |
-| 1.4.1 Use of colour | Links in text underlined; selected options bold with thicker border and a radio button; errors with a bar and bold text; high contrast inverts primary actions; on "My path" the state is text plus shape (solid ring with a tick, ring with a halo, dashed ring; solid or dotted line). | Manual |
-| 1.4.3 / 1.4.6 / 1.4.11 Contrast | See table above; checked in all modes by axe. | Behat axe |
-| 1.4.4 Resize text / 1.4.10 Reflow | rem-based scaling up to 150 %; course index names wrap; tested at 200 %/400 % zoom (manual, pending in pre-production). | Manual |
-| 1.4.12 Text spacing | The "extra wide" options apply exactly the WCAG values; layout checked without loss of content. | Manual + screenshots |
+| 1.4.1 Use of colour | Links in text underlined; selected options bold with thicker border and a radio button; errors with a bar and bold text; high contrast inverts primary actions; “My path” labels each state, marks completion with a tick and sets aria-current on the current stop. | Manual |
+| 1.4.3 / 1.4.6 / 1.4.11 Contrast | See the default palette above. Automated checks cover selected pages in standard and high contrast. | Ratios, Behat axe |
+| 1.4.4 Resize text / 1.4.10 Reflow | Root text scales up to 150 %. Course index names wrap. The path scrolls independently at narrow widths. | Behat, Chromium zoom, manual review pending |
+| 1.4.12 Text spacing | The widest settings combine increased letter, word and line spacing with larger paragraph margins. | Behat, browser measurements, manual review pending |
 | 1.4.13 Content on hover or focus | No new hover content. | n/a |
 | 2.1.1 Keyboard / 2.1.2 No keyboard trap | Native controls; the dialogue (core/modal) contains focus while open and is closed with Escape. | Behat keyboard scenarios |
 | 2.2.2 Pause, stop, hide | No moving content added. The encouragement after completion appears once, without looping animation, and stays until closed (no time limit to read it). | Manual |
@@ -82,8 +90,8 @@ Ratios computed with the WCAG 2.x relative luminance formula (2026-10-08).
 | 2.3.3 Animation from interactions (AAA, supported) | `prefers-reduced-motion` honoured; "Reduce animations" forces it. | Manual |
 | 2.4.7 Focus visible / 2.4.13 Focus appearance (AAA, supported) | 3 px dark outline with a light gap on every focusable element; 4 px in high contrast; `forced-colors` support. | Manual |
 | 2.4.11 Focus not obscured | `scroll-padding` for the fixed navbar and sticky footers; while the encouragement is shown in the corner of the window, the page reserves its height as scroll padding. | Manual |
-| 2.5.3 Label in name | Accessible names start with the visible label ("Display settings"; "Start: Draw your family"; "Keep going: Page two"). | Behat |
-| 2.5.8 Target size (minimum) | Buttons and controls in content and dialogues ≥ 44 px; radio options ≥ 44 px. | Manual |
+| 2.5.3 Label in name | Accessible names include the visible label ("Display settings"; "Start: Draw your family"; "Keep going: Page two"). | Behat |
+| 2.5.8 Target size (minimum) | 44 px targets for controls, primary actions ≥ 72 px, quiz answers and choice options ≥ 88 px. | Behat, browser measurements, manual review pending |
 | 3.1.1 / 3.1.2 Language | Moodle sets `lang`; all theme strings are translated (en, es). | PHPUnit, Behat |
 | 3.2.1 / 3.2.2 On focus / on input | Choosing an option previews it but nothing is saved or navigated until Save. | Behat |
 | 3.3.1 / 3.3.3 Error identification and suggestion | Moodle form errors; server-side messages explain what is wrong ("The image must be a PNG, JPEG or WebP file"). | Behat |
