@@ -24,6 +24,10 @@ semantic versioning (`$plugin->release`).
   answer cards and primary controls have larger targets.
 - High contrast and forced colours remove decorative course images. Dark mode
   uses the course tint for headings. Course editing keeps Boost's controls.
+- The course index underlines the current item on a soft background. Its
+  pictogram stays aligned with the other entries when the selection changes.
+- Both Playground demos enable My courses and enrol the administrator as an
+  editing teacher so the sample course appears there on first login.
 
 ## [0.3.1] - not released yet (development version 2026101300, alpha)
 

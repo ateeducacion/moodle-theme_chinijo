@@ -43,6 +43,7 @@ In quizzes and choices, learners can select an answer anywhere on its
 card. In forums, **More options** groups search and subscription controls.
 Books have large buttons for moving between chapters.
 
+[Course index and activities](docs/screenshots/chinijo-course-index.png) ·
 [Quiz with a selected answer](docs/screenshots/chinijo-quiz.png) ·
 [Full course in Spanish](docs/screenshots/chinijo-course-full-es.png) ·
 [Mobile view at 390 px](docs/screenshots/chinijo-course-mobile-es.png)

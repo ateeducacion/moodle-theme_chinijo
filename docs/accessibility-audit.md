@@ -77,6 +77,13 @@ alone reproduced F-08.
   the assignment and the course link returned to the corresponding module.
   Focus used a 3 px dark outline and a 2 px white gap on white and on links
   in all five course colours. The submission scenario uses Tab and Enter.
+- In a follow-up check on both sites we expanded and collapsed **General**
+  in the [course index](screenshots/chinijo-course-index.png). The underline
+  followed the active section and activity. It remained visible in high
+  contrast and Chromium's forced colours. The section link measured 44 px
+  high and showed a separate 3 px outline on keyboard focus. We opened
+  and closed the drawer at 320 and 390 CSS pixels with normal and Huge
+  text. The page fit the viewport in each settled state.
 - Marking and reopening an activity updated the count, next card, current
   section, stops and [activity rows](screenshots/chinijo-course-full-es.png)
   without reloading. Two successive completions took the count from 3 to 5

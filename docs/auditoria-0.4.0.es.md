@@ -93,6 +93,10 @@ sin desplazarse, con el índice abierto y cerrado.
   [la tarea](screenshots/chinijo-activity-es.png) y volver al curso.
   El foco tenía un contorno oscuro de 3 px y una separación blanca de 2 px
   sobre blanco y sobre los cinco colores.
+- **Orientarse en el índice.** En una comprobación posterior en ambas demos,
+  el [índice del curso](screenshots/chinijo-course-index.png) subrayaba el
+  nombre activo al pasar de «General» a la siguiente sección y al abrir la
+  tarea. El subrayado se mantuvo en alto contraste y con colores forzados.
 - **Cambiar el contraste.** En [alto contraste](screenshots/chinijo-course-high-contrast-es.png)
   y con los colores forzados de Chromium desapareció el dibujo decorativo.
   Revisamos también el modo oscuro experimental de Boost en 5.3. La

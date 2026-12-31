@@ -45,6 +45,7 @@ tienen botones grandes para cambiar de capítulo.
 
 [Curso completo](docs/screenshots/chinijo-course-full-es.png) ·
 [Curso en el móvil a 390 px](docs/screenshots/chinijo-course-mobile-es.png) ·
+[Índice y actividades en inglés](docs/screenshots/chinijo-course-index.png) ·
 [Pregunta de cuestionario en inglés](docs/screenshots/chinijo-quiz.png)
 
 ## Cómo lo veo

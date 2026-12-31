@@ -262,8 +262,13 @@ body.path-mod:not(.editing) {
 
         &.pageitem {
             background-color: var(--chinijo-course-soft);
-            border-inline-start: 4px solid var(--chinijo-course);
             font-weight: 700;
+
+            .courseindex-link,
+            [data-for="section_title"] {
+                text-decoration: underline;
+                text-underline-offset: .15em;
+            }
 
             &,
             a {
