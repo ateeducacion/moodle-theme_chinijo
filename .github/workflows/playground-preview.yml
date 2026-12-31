@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
 
       - name: Add the preview button
-        uses: ateeducacion/action-moodle-playground-pr-preview@a000dc20578821c66659177327f13ab2f26e2e7b # v1
+        uses: ateeducacion/action-moodle-playground-pr-preview@a000dc20578821c66659177327f13ab2f26e2e7b # v1.1.1
         with:
           blueprint-file: blueprint.json
           moodle-version: '5.3'
