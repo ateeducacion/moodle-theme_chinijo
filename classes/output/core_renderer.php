@@ -83,16 +83,17 @@ class core_renderer extends \theme_boost\output\core_renderer {
         global $USER;
 
         $output = parent::course_header();
-        if (!$this->is_decorated_course_page()) {
-            return $output;
-        }
-
-        if ($this->is_course_home() && isloggedin() && !isguestuser()) {
+        $personal = in_array($this->page->pagelayout, ['mycourses', 'mydashboard'], true);
+        $coursehome = $this->is_course_home() && $this->is_decorated_course_page() && !$this->page->user_is_editing();
+        if (($personal || $coursehome) && isloggedin() && !isguestuser()) {
             $output .= $this->render_from_template('theme_chinijo/greeting', [
                 'greeting' => get_string('greeting', 'theme_chinijo', $USER->firstname),
             ]);
         }
-        if ($this->is_course_home() && !$this->page->user_is_editing()) {
+        if (!$this->is_decorated_course_page()) {
+            return $output;
+        }
+        if ($coursehome) {
             $modnames = array_keys(get_fast_modinfo($this->page->course)->get_used_module_names());
             $this->page->requires->js_call_amd('theme_chinijo/activity_cards', 'init', [
                 activity_verbs::get_labels($modnames),

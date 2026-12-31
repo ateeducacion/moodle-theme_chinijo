@@ -1,0 +1,111 @@
+// Both personal layouts use my-index. Core can add its own one-time welcome after the heading.
+.pagelayout-mydashboard #page-header:has(.mb-2 > span.h2) .theme-chinijo-greeting,
+.pagelayout-mycourses #page-header:has(.theme-chinijo-greeting) .mb-2 > span.h2 {
+    display: none;
+}
+
+body.path-my #page.drawers .main-inner {
+    max-width: 66rem;
+}
+
+.block_myoverview {
+    .coursemenubtn {
+        flex-shrink: 0;
+    }
+
+    .course-card .card-footer.menu {
+        min-width: calc(#{$chinijo-target-size} + 1rem);
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        margin: 0;
+
+        @media (min-width: 40rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (min-width: 62rem) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        > .col {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 0;
+        }
+    }
+
+    .course-card {
+        min-width: 0;
+        border: 1px solid $chinijo-boundary-light;
+        border-radius: $chinijo-card-radius;
+        box-shadow: none;
+
+        .card-img-top {
+            height: auto;
+            aspect-ratio: 2 / 1;
+            border-radius: $chinijo-card-radius $chinijo-card-radius 0 0;
+        }
+
+        .card-footer {
+            background-color: transparent !important;
+            min-width: 0;
+        }
+
+        .course-info-container .text-truncate {
+            white-space: normal;
+            overflow: visible;
+            overflow-wrap: anywhere;
+        }
+
+        .coursename {
+            display: block;
+            min-height: $chinijo-target-size;
+            font: 700 1.625rem/1.3 var(--chinijo-heading-font);
+        }
+
+        // Core renders the full name first and a shortened copy for sighted users.
+        .multiline > span:first-child {
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            white-space: normal !important;
+            clip: auto !important;
+            clip-path: none !important;
+            overflow: visible !important;
+        }
+
+        .multiline > span[aria-hidden="true"] {
+            display: none;
+        }
+    }
+
+    .dropdown-toggle,
+    .coursemenubtn,
+    .btn-icon {
+        min-height: $chinijo-target-size;
+        min-width: $chinijo-target-size;
+        border-radius: $chinijo-pill;
+        font-weight: 400;
+    }
+}
+
+.theme-chinijo-overview {
+    .theme-chinijo-progress__bar {
+        height: .875rem;
+    }
+
+    &[data-progress="100"] {
+        color: $chinijo-progress;
+        font-weight: 700;
+    }
+
+    &:not([data-progress="100"]) .theme-chinijo-overview__done {
+        display: none;
+    }
+}

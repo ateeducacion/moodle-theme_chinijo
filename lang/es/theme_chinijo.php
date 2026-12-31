@@ -41,6 +41,7 @@ $string['generalsettings'] = 'Ajustes generales';
 $string['greeting'] = '¡Hola, {$a}!';
 $string['moreoptions'] = 'Más opciones';
 $string['moreoptions_hide'] = 'Menos opciones';
+$string['overviewdone'] = 'Todo hecho';
 $string['path_alldone'] = 'Has hecho todas las actividades. ¡Muy bien!';
 $string['path_more'] = '{$a} más';
 $string['path_next'] = 'Hoy toca';
