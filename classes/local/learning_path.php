@@ -75,13 +75,18 @@ class learning_path {
             return null;
         }
 
+        require_once($CFG->dirroot . '/course/lib.php');
+
         $completion = new completion_info($course);
         $counted = array_flip($progress['cmids']);
         $pictograms = self::get_pictograms($course);
         $modinfo = get_fast_modinfo($course, $userid);
         $items = [];
+        $sectionnames = [];
+        $format = course_get_format($course);
         foreach (self::get_ordered_cms($modinfo) as [$cm, $sectionnum]) {
             if (isset($counted[$cm->id]) && $cm->is_visible_on_course_page()) {
+                $sectionnames[$sectionnum] ??= $format->get_section_name($modinfo->get_section_info($sectionnum));
                 $items[] = self::build_item($cm, $completion, $userid, $pictograms[$cm->id] ?? null) + [
                     'section' => $sectionnum,
                 ];
@@ -112,6 +117,7 @@ class learning_path {
 
         return $progress + [
             'items' => $items,
+            'sectionnames' => $sectionnames,
             'next' => $nextindex === null ? null : $items[$nextindex],
             'section' => $current === null ? null : self::get_section(
                 $course,
@@ -140,9 +146,6 @@ class learning_path {
         array $items,
         array $pictograms
     ): array {
-        global $CFG;
-        require_once($CFG->dirroot . '/course/lib.php');
-
         $section = $modinfo->get_section_info($sectionnum);
         return [
             'number' => $sectionnum,

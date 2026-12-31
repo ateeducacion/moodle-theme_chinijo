@@ -84,19 +84,24 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         $output = parent::course_header();
         $personal = in_array($this->page->pagelayout, ['mycourses', 'mydashboard'], true);
-        $coursehome = $this->is_course_home() && $this->is_decorated_course_page() && !$this->page->user_is_editing();
+        $coursehome = $this->is_course_home();
+        if ((!$personal && !$this->is_decorated_course_page()) || ($coursehome && $this->page->user_is_editing())) {
+            return $output;
+        }
         if (($personal || $coursehome) && isloggedin() && !isguestuser()) {
             $output .= $this->render_from_template('theme_chinijo/greeting', [
                 'greeting' => get_string('greeting', 'theme_chinijo', $USER->firstname),
             ]);
         }
-        if (!$this->is_decorated_course_page()) {
+        if ($personal) {
             return $output;
         }
         if ($coursehome) {
             $modnames = array_keys(get_fast_modinfo($this->page->course)->get_used_module_names());
             $this->page->requires->js_call_amd('theme_chinijo/activity_cards', 'init', [
                 activity_verbs::get_labels($modnames),
+                get_string('path_state_current', 'theme_chinijo'),
+                get_string('path_state_done', 'theme_chinijo'),
             ]);
         }
         $this->page->requires->js_call_amd('theme_chinijo/completion_feedback', 'init');
@@ -118,7 +123,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
 
         if ($this->is_course_home()) {
-            return $output . $this->render_learning_path();
+            return $this->page->user_is_editing() ? $output : $output . $this->render_learning_path();
         }
         if ($this->page->cm) {
             return $output . $this->render_activity_bar() . $this->render_activity_extras();
@@ -175,6 +180,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
         foreach ($path['window'] as $index => $item) {
             $path['window'][$index] += [
+                'number' => $path['before'] + $index + 1,
                 'statelabel' => get_string('path_state_' . $item['state'], 'theme_chinijo'),
                 'is' . $item['state'] => true,
             ];
@@ -184,6 +190,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
             'courseid' => (int) $this->page->course->id,
             'firstname' => $USER->firstname,
             'cmidsjson' => json_encode($path['cmids']),
+            'windowsize' => learning_path::WINDOW,
+            'sectionnamesjson' => json_encode($path['sectionnames']),
             'itemsjson' => json_encode(array_map(fn(array $item): array => [
                 'cmid' => $item['cmid'],
                 'name' => $item['name'],

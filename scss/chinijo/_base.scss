@@ -66,18 +66,6 @@ html {
     border-left-width: .5rem;
 }
 
-// More room around course content.
-.course-content {
-    .activity-item {
-        padding-top: .75rem;
-        padding-bottom: .75rem;
-    }
-
-    .sectionname {
-        font-size: 1.5rem;
-    }
-}
-
 // The course header region holds the progress indicator, on its own line.
 #page-header #course-header {
     width: 100%;

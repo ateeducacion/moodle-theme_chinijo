@@ -17,7 +17,7 @@
  * Verbs on the activity cards of the course page.
  *
  * Above the name of each activity, one everyday verb says what the learner does
- * in it ("Read", "Hand in"), coloured like the activity icon. Screen readers
+ * in it ("Read", "Hand in"). Screen readers
  * already announce the type of activity with its name, so the verb is hidden
  * from them. Nothing of Moodle's own card is changed or removed.
  *
@@ -26,16 +26,19 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import {getItems, getNext} from 'theme_chinijo/completion_feedback';
+
 const SELECTORS = {
     CONTENT: '.course-content',
     ACTIVITY: 'li.activity[data-for="cmitem"]',
     NAME_AREA: '.activity-name-area',
-    ICON: '.activityiconcontainer',
+    PROGRESS: '[data-region="theme_chinijo-progress"][data-items]',
+    COMPLETION: '.activity-completion',
+    DONE_CONTROL: '[data-action="toggle-manual-completion"], .completion-dropdown .btn-success, ' +
+        '.completion-dropdown .btn-subtle-success',
+    STATE: '.theme-chinijo-row-state',
     VERB: '.theme-chinijo-verb',
 };
-
-/** @var {string[]} Activity purposes that Moodle adds as classes to the icon. */
-const PURPOSES = ['administration', 'assessment', 'collaboration', 'communication', 'content', 'interactivecontent'];
 
 /**
  * The module name of an activity of the course page, from its "modtype_" class.
@@ -60,26 +63,71 @@ const addVerb = (activity, verbs) => {
     if (!verb || !area || area.querySelector(SELECTORS.VERB)) {
         return;
     }
-    const icon = activity.querySelector(SELECTORS.ICON);
     const label = document.createElement('span');
     label.className = 'theme-chinijo-verb';
     label.setAttribute('aria-hidden', 'true');
-    label.dataset.purpose = PURPOSES.find((purpose) => icon?.classList.contains(purpose)) || '';
     label.textContent = verb;
     area.prepend(label);
 };
 
 /**
- * Add the verbs to the activity cards, and to the cards that Moodle draws again later.
+ * Keep the status next to Moodle's controls without repeating an existing completion label.
  *
- * @param {Object} verbs Verb by module name, for the kinds of activity used in the course.
+ * @param {HTMLElement} activity Activity list item.
+ * @param {string} state Current, done or empty.
+ * @param {Object} labels Localised state labels.
  */
-export const init = (verbs) => {
-    const content = document.querySelector(SELECTORS.CONTENT);
-    if (!content || document.body.classList.contains('editing') || !verbs || !Object.keys(verbs).length) {
+const showState = (activity, state, labels) => {
+    const area = activity.querySelector(SELECTORS.COMPLETION) || activity.querySelector(SELECTORS.NAME_AREA);
+    if (!area) {
         return;
     }
-    const decorate = () => content.querySelectorAll(SELECTORS.ACTIVITY).forEach((activity) => addVerb(activity, verbs));
+    const previous = area.querySelector(SELECTORS.STATE);
+    if (!state || (state === 'done' && area.querySelector(SELECTORS.DONE_CONTROL))) {
+        previous?.remove();
+        return;
+    }
+    if (previous?.dataset.state === state) {
+        return;
+    }
+    const badge = previous || document.createElement('span');
+    badge.className = 'theme-chinijo-row-state';
+    badge.dataset.state = state;
+    badge.textContent = labels[state];
+    if (!previous) {
+        area.prepend(badge);
+    }
+};
+
+/**
+ * Decorate new cards and reflect confirmed changes to the path's data-items.
+ *
+ * @param {Object} verbs Verb by module name.
+ * @param {string} current Label for the next activity.
+ * @param {string} done Label for a completed activity.
+ */
+export const init = (verbs, current, done) => {
+    const content = document.querySelector(SELECTORS.CONTENT);
+    if (!content || document.body.classList.contains('editing')) {
+        return;
+    }
+    const region = document.querySelector(SELECTORS.PROGRESS);
+    const decorate = () => {
+        const items = region ? getItems(region) : [];
+        const next = getNext(items);
+        const states = new Map(items.map(item => [item.cmid, item.done ? 'done' : '']));
+        if (next) {
+            states.set(next.cmid, 'current');
+        }
+        content.querySelectorAll(SELECTORS.ACTIVITY).forEach((activity) => {
+            addVerb(activity, verbs);
+            showState(activity, states.get(Number(activity.dataset.id)), {current, done});
+        });
+    };
     decorate();
-    new MutationObserver(decorate).observe(content, {childList: true, subtree: true});
+    const observer = new MutationObserver(decorate);
+    observer.observe(content, {childList: true, subtree: true});
+    if (region) {
+        observer.observe(region, {attributeFilter: ['data-items']});
+    }
 };

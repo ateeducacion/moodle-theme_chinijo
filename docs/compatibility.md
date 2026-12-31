@@ -105,3 +105,22 @@ The renderer belongs to the request. A course or category theme alone cannot
 change a dashboard or AJAX export rendered by another theme. Use Chinijo as
 the site theme for consistent fallback images across those contexts. An uploaded
 course image takes priority on the card. The banner always uses the id.
+
+## Course navigation and cards (0.4.0)
+
+Checked the stable sources from 4.5 to 5.3. Both personal pages use `my-index`
+but different layouts (`mycourses`, `mydashboard`). The stock welcome can occur
+once per session. The card template supplies a full name and a 55-character
+copy. The theme displays the full name and keeps the original link and menu.
+
+On course views, `before_http_headers` runs before Boost's drawers layout
+exports the secondary menu. The page caches the initialised navigation.
+Only learners with secondary navigation on a real course view need this early
+access. The keys are `participants`, `competencies` and, since 5.0,
+`courseoverview`. Missing nodes are skipped. The More flag reaches the
+4.5–5.2 menu and 5.3 React Nav. CSS targets the links and 5.3 pills.
+
+All branches supply `data-id` on cmitem, `isbranded` on branded icon containers
+and `nofilter` on images that must keep their colours. Completed automatic
+dropdowns use btn-success in 4.5 and btn-subtle-success in 5.x. The extra
+section-content-inner surface appears in 5.3.

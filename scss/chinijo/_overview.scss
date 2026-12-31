@@ -52,7 +52,7 @@ body.path-my #page.drawers .main-inner {
         }
 
         .card-footer {
-            background-color: transparent !important;
+            background-color: transparent !important; // stylelint-disable-line declaration-no-important
             min-width: 0;
         }
 
@@ -69,6 +69,7 @@ body.path-my #page.drawers .main-inner {
         }
 
         // Core renders the full name first and a shortened copy for sighted users.
+        /* stylelint-disable declaration-no-important */
         .multiline > span:first-child {
             position: static !important;
             width: auto !important;
@@ -76,10 +77,10 @@ body.path-my #page.drawers .main-inner {
             margin: 0 !important;
             white-space: normal !important;
             clip: auto !important;
-            clip-path: none !important;
             overflow: visible !important;
         }
 
+        /* stylelint-enable declaration-no-important */
         .multiline > span[aria-hidden="true"] {
             display: none;
         }

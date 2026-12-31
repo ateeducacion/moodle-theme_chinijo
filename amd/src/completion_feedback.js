@@ -39,15 +39,13 @@ const SELECTORS = {
     BAR: '[data-region="theme_chinijo-progress-bar"]',
     COURSE_DONE: '.theme-chinijo-progress__done',
     NEXT: '[data-region="theme_chinijo-next"]',
-    STOP: '.theme-chinijo-path__stop',
-    STOP_STATE: '[data-region="theme_chinijo-path-state"]',
-    SECTION_LABEL: '[data-region="theme_chinijo-section-label"]',
+    TRACK: '.theme-chinijo-path__track',
     CHEER_CARD: '[data-region="theme_chinijo-cheer-card"]',
     CHEER_CLOSE: '[data-action="theme_chinijo-cheer-close"]',
     SCROLLERS: 'html, #page.drawers',
 };
 
-const STATES = ['done', 'current', 'todo'];
+const STATES = ['done', 'current', 'todo', 'locked'];
 
 let initialised = false;
 let liveRegion = null;
@@ -59,13 +57,21 @@ let returnFocus = null;
  * @param {HTMLElement} region Progress region.
  * @returns {Object[]}
  */
-const getItems = (region) => {
+export const getItems = (region) => {
     try {
         return JSON.parse(region.dataset.items || '[]');
     } catch (error) {
         return [];
     }
 };
+
+/**
+ * First unfinished activity the server allows the learner to open.
+ *
+ * @param {Object[]} items Activities in course order.
+ * @returns {Object|null}
+ */
+export const getNext = (items) => items.find((item) => !item.done && item.url) || null;
 
 /**
  * Update "My path" and the "Next" card of a region after a confirmed change.
@@ -75,41 +81,38 @@ const getItems = (region) => {
  * @returns {Promise<Object|null>} The next activity to do.
  */
 const updatePath = async(region, items) => {
-    const next = items.find((item) => !item.done && item.url) || null;
+    const next = getNext(items);
+    const section = (next || items[items.length - 1]).section;
+    const stops = items.filter((item) => item.section === section);
+    const size = Number(region.dataset.window);
+    const focus = next ? stops.indexOf(next) : stops.length - 1;
+    // Keep the same two preceding stops as learning_path::get_window, including across sections.
+    const before = Math.max(0, Math.min(focus - 2, stops.length - size));
     const labels = await getStrings(STATES.map((state) => ({key: `path_state_${state}`, component: 'theme_chinijo'})));
-
-    region.querySelectorAll(SELECTORS.STOP).forEach((stop) => {
-        const item = items.find((candidate) => Number(candidate.cmid) === Number(stop.dataset.cmid));
-        if (!item || (stop.dataset.state === 'locked' && !item.done)) {
-            // Availability can only be known again from the server.
-            return;
-        }
-        let state = 'todo';
+    const visible = stops.slice(before, before + size).map((item, index) => {
+        let state = item.url ? 'todo' : 'locked';
         if (item.done) {
             state = 'done';
-        } else if (next && Number(next.cmid) === Number(item.cmid)) {
+        } else if (item === next) {
             state = 'current';
         }
-        stop.dataset.state = state;
-        if (state === 'current') {
-            stop.setAttribute('aria-current', 'step');
-        } else {
-            stop.removeAttribute('aria-current');
-        }
-        stop.querySelector(SELECTORS.STOP_STATE).textContent = labels[STATES.indexOf(state)];
+        return {...item, number: before + index + 1, state, iscurrent: item === next, statelabel: labels[STATES.indexOf(state)]};
     });
-
-    const sectionLabel = region.querySelector(SELECTORS.SECTION_LABEL);
-    if (sectionLabel && region.dataset.section !== undefined) {
-        const inSection = items.filter((item) => String(item.section) === region.dataset.section);
-        sectionLabel.textContent = await getString('path_section_summary', 'theme_chinijo', {
-            completed: inSection.filter((item) => item.done).length,
-            total: inSection.length,
-        });
-    }
+    const track = await Templates.renderForPromise('theme_chinijo/learning_path_track', {
+        section: {
+            name: JSON.parse(region.dataset.sectionnames)[section],
+            completed: stops.filter((item) => item.done).length,
+            total: stops.length,
+        },
+        window: visible,
+        before,
+        after: stops.length - before - visible.length,
+    });
+    region.dataset.section = String(section);
+    Templates.replaceNode(region.querySelector(SELECTORS.TRACK), track.html, track.js);
 
     const card = region.querySelector(SELECTORS.NEXT);
-    const alldone = items.length > 0 && items.every((item) => item.done);
+    const alldone = !next && region.dataset.completed === region.dataset.total;
     if (!next && !alldone) {
         card?.remove();
         return null;
@@ -299,6 +302,7 @@ export const init = () => {
         if (completed) {
             await showCheer(activityname || '', progress);
         } else {
+            closeCheer();
             // The toast renders its message as HTML, so the name is passed as text.
             const element = document.createElement('span');
             element.textContent = activityname || '';

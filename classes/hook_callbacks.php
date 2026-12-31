@@ -18,6 +18,7 @@ namespace theme_chinijo;
 
 use core\hook\output\after_standard_main_region_html_generation;
 use core\hook\output\before_html_attributes;
+use core\hook\output\before_http_headers;
 use core\hook\output\before_standard_top_of_body_html_generation;
 use theme_chinijo\local\course_look;
 use theme_chinijo\local\pictogram_display;
@@ -36,6 +37,29 @@ use theme_chinijo\local\theme;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hook_callbacks {
+    /**
+     * Move secondary destinations before Boost exports the course menu.
+     *
+     * @param before_http_headers $hook The hook.
+     */
+    public static function before_http_headers(before_http_headers $hook): void {
+        $page = $hook->renderer->get_page();
+        if (
+            !theme::can_decorate($page) || !str_starts_with($page->pagetype, 'course-view-')
+            || (int) $page->course->id === (int) SITEID || !$page->has_secondary_navigation()
+            || $page->user_is_editing() || has_capability('moodle/course:manageactivities', $page->context)
+        ) {
+            return;
+        }
+
+        foreach (['participants', 'courseoverview', 'competencies'] as $key) {
+            $node = $page->secondarynav->get($key);
+            if ($node) {
+                $node->set_force_into_more_menu(true);
+            }
+        }
+    }
+
     /**
      * Write the display preferences to the html element, so they apply before the first paint.
      *

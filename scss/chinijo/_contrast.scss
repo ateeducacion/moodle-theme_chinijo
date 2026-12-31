@@ -42,11 +42,6 @@ html[data-chinijo-contrast="high"] {
         background-color: $chinijo-hc-background !important;
     }
 
-    // The chalkboard button keeps its shape without its coloured edge.
-    #region-main .theme-chinijo-next__start {
-        box-shadow: none !important;
-    }
-
     // A chosen answer or option keeps a thicker black frame, as well as its checked radio button.
     .que .answer > div:has(input:checked),
     .choices .option:has(input:checked) {

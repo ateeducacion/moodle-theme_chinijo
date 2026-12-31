@@ -65,7 +65,7 @@
         "after": 0
     }
 }}
-<section class="theme-chinijo-path" data-region="theme_chinijo-progress" aria-labelledby="theme-chinijo-path-title-{{courseid}}" data-courseid="{{courseid}}" data-cmids="{{cmidsjson}}" data-completed="{{completed}}" data-total="{{total}}" data-items="{{itemsjson}}" data-firstname="{{firstname}}"{{#section}} data-section="{{number}}"{{/section}}>
+<section class="theme-chinijo-path" data-region="theme_chinijo-progress" aria-labelledby="theme-chinijo-path-title-{{courseid}}" data-courseid="{{courseid}}" data-cmids="{{cmidsjson}}" data-completed="{{completed}}" data-total="{{total}}" data-items="{{itemsjson}}" data-window="{{windowsize}}" data-sectionnames="{{sectionnamesjson}}" data-firstname="{{firstname}}"{{#section}} data-section="{{number}}"{{/section}}>
     {{#next}}
         {{> theme_chinijo/learning_path_next }}
     {{/next}}
@@ -83,37 +83,7 @@
             {{/coursecomplete}}
         </p>
     </div>
-    {{#section}}
-        <p class="theme-chinijo-path__section">
-            {{#pictogramurl}}<img src="{{pictogramurl}}" alt="" class="theme-chinijo-path__section-pictogram">{{/pictogramurl}}
-            <a class="theme-chinijo-path__section-name" href="{{url}}">{{name}}</a>
-            <span class="theme-chinijo-path__section-summary" data-region="theme_chinijo-section-label">{{#str}}path_section_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}</span>
-        </p>
-    {{/section}}
     {{#hasitems}}
-        <div class="theme-chinijo-path__track">
-            <ol class="theme-chinijo-path__list">
-                {{#before}}
-                    <li class="theme-chinijo-path__more">{{#str}}path_more, theme_chinijo, {{before}}{{/str}}</li>
-                {{/before}}
-                {{#window}}
-                    <li class="theme-chinijo-path__stop" data-state="{{state}}" data-cmid="{{cmid}}"{{#iscurrent}} aria-current="step"{{/iscurrent}}>
-                        <span class="theme-chinijo-path__marker" aria-hidden="true">
-                            {{#pictogramurl}}<img src="{{pictogramurl}}" alt="" class="theme-chinijo-path__pictogram">{{/pictogramurl}}
-                            {{^pictogramurl}}<img src="{{iconurl}}" alt="" class="theme-chinijo-path__icon">{{/pictogramurl}}
-                            <span class="theme-chinijo-path__badge">
-                                <svg class="theme-chinijo-icon" viewBox="0 0 24 24" width="16" height="16" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
-                            </span>
-                        </span>
-                        {{#url}}<a class="theme-chinijo-path__name" href="{{url}}">{{name}}</a>{{/url}}
-                        {{^url}}<span class="theme-chinijo-path__name">{{name}}</span>{{/url}}
-                        <span class="theme-chinijo-path__state" data-region="theme_chinijo-path-state">{{statelabel}}</span>
-                    </li>
-                {{/window}}
-                {{#after}}
-                    <li class="theme-chinijo-path__more">{{#str}}path_more, theme_chinijo, {{after}}{{/str}}</li>
-                {{/after}}
-            </ol>
-        </div>
+        {{> theme_chinijo/learning_path_track }}
     {{/hasitems}}
 </section>

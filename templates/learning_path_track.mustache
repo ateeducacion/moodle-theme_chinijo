@@ -1,0 +1,58 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_chinijo/learning_path_track
+
+    Current section and its window of stops, also rendered after a manual completion.
+
+    Example context (json):
+    {
+        "section": {"name": "Our class", "completed": 0, "total": 1},
+        "window": [{"cmid": 3, "name": "Read", "url": "/mod/page/view.php?id=3", "number": 1, "state": "current", "statelabel": "Now", "iscurrent": true}]
+    }
+}}
+<div class="theme-chinijo-path__track">
+    {{#section}}
+        <p class="theme-chinijo-visually-hidden">
+            {{name}}
+            <span data-region="theme_chinijo-section-label">{{#str}}path_section_summary, theme_chinijo, { "completed": {{completed}}, "total": {{total}} }{{/str}}</span>
+        </p>
+    {{/section}}
+    <ol class="theme-chinijo-path__list">
+        {{#before}}
+            <li class="theme-chinijo-path__more">{{#str}}path_more, theme_chinijo, {{before}}{{/str}}</li>
+        {{/before}}
+        {{#window}}
+            <li class="theme-chinijo-path__stop" data-state="{{state}}" data-cmid="{{cmid}}"{{#iscurrent}} aria-current="step"{{/iscurrent}}>
+                {{#url}}<a href="{{url}}">{{/url}}
+                {{^url}}<span>{{/url}}
+                    <span class="theme-chinijo-path__marker" aria-hidden="true">
+                        {{#pictogramurl}}<img src="{{pictogramurl}}" alt="" class="theme-chinijo-path__pictogram">{{/pictogramurl}}
+                        {{^pictogramurl}}<span>{{number}}</span>{{/pictogramurl}}
+                        <span class="theme-chinijo-path__badge">✓</span>
+                    </span>
+                    <span class="theme-chinijo-visually-hidden">{{name}}</span>
+                    <span class="theme-chinijo-path__state" data-region="theme_chinijo-path-state">{{statelabel}}</span>
+                {{#url}}</a>{{/url}}
+                {{^url}}</span>{{/url}}
+            </li>
+        {{/window}}
+        {{#after}}
+            <li class="theme-chinijo-path__more">{{#str}}path_more, theme_chinijo, {{after}}{{/str}}</li>
+        {{/after}}
+    </ol>
+</div>

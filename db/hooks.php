@@ -26,6 +26,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
+        'hook' => \core\hook\output\before_http_headers::class,
+        'callback' => [\theme_chinijo\hook_callbacks::class, 'before_http_headers'],
+    ],
+    [
         'hook' => \core\hook\output\before_html_attributes::class,
         'callback' => [\theme_chinijo\hook_callbacks::class, 'before_html_attributes'],
         // Boost's colour mode listener uses the default priority (100); run after it.
