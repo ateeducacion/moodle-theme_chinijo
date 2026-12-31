@@ -88,11 +88,13 @@ Consulta las [versiones de PHP y bases de datos probadas](docs/compatibility.md)
 
 ## Instalación
 
-Puedes subir el ZIP con el instalador de plugins de Moodle o seguir el
+Descarga el ZIP del tema y su suma SHA-256 desde
+[Chinijo 0.4.0](https://github.com/ateeducacion/moodle-theme_chinijo/releases/tag/v0.4.0)
+o genera ambos archivos con `make package`. Puedes subir el ZIP con el
+instalador de plugins de Moodle o seguir el
 [procedimiento de instalación y actualización](docs/deployment-evagd.md).
-Si usas la línea de comandos, guarda el ZIP generado por `make package` y su
-suma de verificación fuera de la raíz web. Desde la raíz de Moodle, indica
-la carpeta que contiene ambos archivos.
+Si usas la línea de comandos, guarda ambos archivos fuera de la raíz web.
+Desde la raíz de Moodle, indica la carpeta que los contiene.
 
 ```sh
 package=/ruta/a/build

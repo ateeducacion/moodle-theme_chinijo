@@ -3,8 +3,7 @@
 # The tag must match $plugin->release in version.php. The workflow reruns the
 # full CI and security workflows on the tagged commit and only then builds the
 # clean installable ZIP (top-level chinijo/ directory, runtime files only),
-# computes its SHA-256 checksum and publishes both as a draft GitHub release
-# for a maintainer to review and publish.
+# computes its SHA-256 checksum and publishes both on GitHub.
 name: Release
 
 on:
@@ -23,7 +22,7 @@ jobs:
     uses: ./.github/workflows/security.yml
 
   package:
-    name: Package and draft release
+    name: Package and publish release
     needs: [ci, security]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -35,22 +34,46 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check that the tag matches version.php
+      - name: Check the tag and prepare release notes
+        id: version
         run: |
           release=$(sed -n "s/^\$plugin->release *= *'\([^']*\)';.*/\1/p" version.php)
-          if [ "v$release" != "$GITHUB_REF_NAME" ]; then
+          if [ -z "$release" ] || [ "v$release" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME does not match \$plugin->release ($release)." >&2
+            exit 1
+          fi
+          maturity=$(sed -n "s/^\$plugin->maturity *= *MATURITY_\([A-Z]*\);.*/\1/p" version.php | tr '[:upper:]' '[:lower:]')
+          case "$maturity" in
+            alpha|beta|rc|stable) ;;
+            *) echo "Invalid maturity in version.php." >&2; exit 1 ;;
+          esac
+          echo "title=Chinijo $release ($maturity)" >> "$GITHUB_OUTPUT"
+          echo "maturity=$maturity" >> "$GITHUB_OUTPUT"
+
+          mkdir -p build
+          awk -v version="[$release]" '
+            $1 == "##" { selected = ($2 == version) }
+            selected
+          ' CHANGELOG.md > build/release-notes.md
+          if [ ! -s build/release-notes.md ]; then
+            echo "Missing changelog entry for $release." >&2
             exit 1
           fi
 
       - name: Build and check the plugin package
-        run: sh dev/package.sh
+        run: |
+          sh dev/package.sh
+          cd build
+          sha256sum -c theme_chinijo-*.zip.sha256
 
-      - name: Draft the GitHub release
+      - name: Publish the GitHub release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
-          draft: true
-          body_path: CHANGELOG.md
+          name: ${{ steps.version.outputs.title }}
+          draft: false
+          prerelease: ${{ steps.version.outputs.maturity != 'stable' }}
+          body_path: build/release-notes.md
+          fail_on_unmatched_files: true
           files: |
             build/theme_chinijo-*.zip
             build/theme_chinijo-*.zip.sha256

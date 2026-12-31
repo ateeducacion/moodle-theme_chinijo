@@ -20,12 +20,15 @@
 2. Run locally: `make lint`, `make test` on 4.5 and 5.3, `make coverage`,
    `make security`, `make validate-blueprint`, `make package`.
 3. Merge the pull request once CI is green on all branches.
-4. Tag `main`: `git tag -a v<release> -m "Chinijo <release>"` and push the tag
-   (maintainers only).
-5. The **Release** workflow reruns CI and security on the tag, checks that the tag
-   matches `$plugin->release`, builds the ZIP and its SHA-256 and creates a
-   **draft** GitHub release with the changelog. A maintainer reviews and
-   publishes it.
+4. Maintainers review the version, maturity and changelog entry before pushing
+   the tag. Run `git tag -a v<release> -m "Chinijo <release>"` on the tested
+   commit of `main`, then `git push origin v<release>`. This triggers publication.
+5. The [Release workflow](../.github/workflows/release.yml) reruns CI and
+   security on the tag. It checks the tag against `$plugin->release`, reads
+   the matching changelog section, builds the ZIP and verifies its SHA-256.
+   When these checks pass it publishes both files and the version notes on
+   GitHub automatically. Alpha, beta and release candidate builds are public
+   pre-releases. Only `MATURITY_STABLE` produces a stable release.
 6. Install the ZIP in EVAGD pre-production (`docs/deployment-evagd.md`) and record
    the checks in `docs/accessibility-audit.md`.
 

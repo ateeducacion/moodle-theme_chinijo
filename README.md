@@ -91,10 +91,12 @@ LTS branches. See the [version and database requirements](docs/compatibility.md)
 
 ## Installation
 
-Upload the plugin ZIP under *Site administration › Plugins › Install plugins*.
-For a command-line installation, put the ZIP produced by `make package` and
-its checksum in the same directory outside the web root. From the Moodle
-root, set `package` to that directory.
+Download the plugin ZIP and its SHA-256 checksum from
+[Chinijo 0.4.0](https://github.com/ateeducacion/moodle-theme_chinijo/releases/tag/v0.4.0)
+or build both with `make package`. Upload the plugin ZIP under
+*Site administration › Plugins › Install plugins*. For a command-line
+installation, put both files in the same directory outside the web root.
+From the Moodle root, set `package` to that directory.
 
 ```sh
 package=/path/to/build

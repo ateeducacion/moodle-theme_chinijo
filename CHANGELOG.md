@@ -6,7 +6,13 @@ semantic versioning (`$plugin->release`).
 
 ## [Unreleased]
 
-## [0.4.0] - development version 2026123100, alpha
+## [0.4.0] - 2026-12-31 (build 2026123100, alpha)
+
+This alpha supports Moodle 4.5–5.3. The
+[installation instructions](https://github.com/ateeducacion/moodle-theme_chinijo/blob/v0.4.0/README.md#installation)
+cover the plugin ZIP and its SHA-256 checksum. The
+[accessibility audit](https://github.com/ateeducacion/moodle-theme_chinijo/blob/v0.4.0/docs/accessibility-audit.md)
+describes two known issues on Moodle 5.0.12.
 
 ### Added
 - Five original GPL illustrations and a matching colour for each course id.
@@ -29,7 +35,7 @@ semantic versioning (`$plugin->release`).
 - Both Playground demos enable My courses and enrol the administrator as an
   editing teacher so the sample course appears there on first login.
 
-## [0.3.1] - not released yet (development version 2026101300, alpha)
+## [0.3.1] - 2026-12-31 (build 2026101300, alpha)
 
 ### Removed
 - The EU (FEDER) funding notice and its settings: Chinijo is the Área de
