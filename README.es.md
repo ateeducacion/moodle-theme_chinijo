@@ -2,6 +2,8 @@
 
 [English](README.md) · [Probar la demo](#probarlo) · [Guía docente](docs/teacher-guide.es.md) · [Instalación](#instalación) · [Auditoría de la versión 0.4.0](docs/auditoria-0.4.0.es.md)
 
+<a href="https://moodle-playground.com/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fateeducacion%2Fmoodle-theme_chinijo%2Fmain%2Fblueprints%2Fchinijo-full-demo.blueprint.json"><img src="https://raw.githubusercontent.com/ateeducacion/action-moodle-playground-pr-preview/refs/heads/main/assets/playground-preview-button.svg" alt="Probar Chinijo en Moodle Playground" width="224"></a>
+
 En «Mis cursos», Leo reconoce Educación Artística por el velero sobre fondo
 morado. Al entrar, encuentra el mismo dibujo. **Hoy toca** le propone
 «Dibuja tu familia» y el botón azul **Empezar** le lleva a la tarea.
