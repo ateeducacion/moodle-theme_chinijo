@@ -21,7 +21,7 @@ mkdir -p "$STAGE/chinijo"
 
 # Runtime files: files known to Git (tracked, or new and not ignored) except the excluded paths below.
 git ls-files --cached --others --exclude-standard \
-    | grep -vE '^(\.github/|dev/|docs/|tests/|blueprints/|build/|\.env|\.editorconfig|\.gitignore|\.gitattributes|\.gitleaks\.toml|docker-compose\.yml|Makefile|AGENTS\.md|CONTRIBUTING\.md|SECURITY\.md|1st-prompt\.md|blueprint\.json|.*\.feature$)' \
+    | grep -vE '^(\.github/|dev/|docs/|tests/|blueprints/|build/|\.env|\.editorconfig|\.gitignore|\.gitattributes|\.gitleaks\.toml|docker-compose\.yml|Makefile|AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|SECURITY\.md|1st-prompt\.md|blueprint\.json|.*\.feature$)' \
     | while IFS= read -r file; do
         [ -f "$file" ] || continue
         mkdir -p "$STAGE/chinijo/$(dirname "$file")"
